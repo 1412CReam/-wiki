@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "description": "纤维速查标准号月度抓取配置。全程纯规则解析，不调用任何 AI，不臆造标准内容。",
+  "target_html": "index.html",
+  "report_file": "data/crawl-report.json",
+  "request": {
+    "timeout_seconds": 20,
+    "delay_seconds": 1.5,
+    "retries": 1,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "status_map": {
+    "现行": "现行",
+    "当前": "现行",
+    "有效": "现行",
+    "即将实施": "已发布未实施",
+    "已发布未实施": "已发布未实施",
+    "未实施": "已发布未实施",
+    "废止": "废止",
+    "已废止": "废止",
+    "作废": "废止"
+  },
+  "skip_domains": [
+    "www.iso.org"
+  ],
+  "skip_reason": {
+    "www.iso.org": "ISO 官网启用 Cloudflare 人机校验，无法稳定自动抓取；保留人工核验值，脚本不改动、不臆造。"
+  },
+  "new_standard_discovery": {
+    "enabled": true,
+    "auto_add": false,
+    "note": "仅从已抓详情页的『代替/被代替标准』字段提取候选标准号写入报告；因无法可靠定位候选标准的官方详情页 URL，默认不自动新增，交由人工确认，避免臆造。"
+  }
+}

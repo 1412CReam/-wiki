@@ -1,0 +1,361 @@
+{
+  "last_run": "2026-12-11T03:08:19+00:00",
+  "note": "纯规则抓取；新标准仅列候选，不自动新增。ISO 站被 Cloudflare 拦截，按配置跳过。",
+  "history": [
+    {
+      "run_at": "2026-12-11T03:07:26+00:00",
+      "mode": "dry-run",
+      "checked": 40,
+      "fetched": 36,
+      "skipped": 4,
+      "updated": [
+        {
+          "standard_no": "FZ/T 01057.2-2007",
+          "fields": {
+            "status": {
+              "old": "现行（即将被替代）",
+              "new": "现行"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01057.3-2007",
+          "fields": {
+            "status": {
+              "old": "现行（即将被替代）",
+              "new": "现行"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.1-2009",
+          "fields": {
+            "status": {
+              "old": "现行（即将被替代）",
+              "new": "现行"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.4-2022",
+          "fields": {
+            "publish_date": {
+              "old": "2022",
+              "new": "2022-12-30"
+            },
+            "effective_date": {
+              "old": "2022",
+              "new": "2023-07-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.9-2024",
+          "fields": {
+            "publish_date": {
+              "old": "2024-04",
+              "new": "2024-03-15"
+            },
+            "effective_date": {
+              "old": "2024",
+              "new": "2024-10-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.20-2009",
+          "fields": {
+            "publish_date": {
+              "old": "2009",
+              "new": "2009-06-15"
+            },
+            "effective_date": {
+              "old": "2010",
+              "new": "2010-01-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.22-2009",
+          "fields": {
+            "publish_date": {
+              "old": "2009",
+              "new": "2009-06-15"
+            },
+            "effective_date": {
+              "old": "2010",
+              "new": "2010-01-01"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01026-2017",
+          "fields": {
+            "publish_date": {
+              "old": "2017",
+              "new": "2017-04-12"
+            },
+            "effective_date": {
+              "old": "2017",
+              "new": "2017-10-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 38015-2019",
+          "fields": {
+            "publish_date": {
+              "old": "2019",
+              "new": "2019-08-30"
+            },
+            "effective_date": {
+              "old": "2019",
+              "new": "2020-03-01"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01095-2002",
+          "fields": {
+            "status": {
+              "old": "现行",
+              "new": "废止"
+            },
+            "publish_date": {
+              "old": "2002",
+              "new": "2002-09-28"
+            },
+            "effective_date": {
+              "old": "2002",
+              "new": "2003-01-01"
+            }
+          }
+        }
+      ],
+      "new_candidates": [],
+      "errors": []
+    },
+    {
+      "run_at": "2026-12-11T03:07:56+00:00",
+      "mode": "dry-run",
+      "checked": 40,
+      "fetched": 36,
+      "skipped": 4,
+      "updated": [
+        {
+          "standard_no": "GB/T 2910.4-2022",
+          "fields": {
+            "publish_date": {
+              "old": "2022",
+              "new": "2022-12-30"
+            },
+            "effective_date": {
+              "old": "2022",
+              "new": "2023-07-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.9-2024",
+          "fields": {
+            "publish_date": {
+              "old": "2024-04",
+              "new": "2024-03-15"
+            },
+            "effective_date": {
+              "old": "2024",
+              "new": "2024-10-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.20-2009",
+          "fields": {
+            "publish_date": {
+              "old": "2009",
+              "new": "2009-06-15"
+            },
+            "effective_date": {
+              "old": "2010",
+              "new": "2010-01-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.22-2009",
+          "fields": {
+            "publish_date": {
+              "old": "2009",
+              "new": "2009-06-15"
+            },
+            "effective_date": {
+              "old": "2010",
+              "new": "2010-01-01"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01026-2017",
+          "fields": {
+            "publish_date": {
+              "old": "2017",
+              "new": "2017-04-12"
+            },
+            "effective_date": {
+              "old": "2017",
+              "new": "2017-10-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 38015-2019",
+          "fields": {
+            "publish_date": {
+              "old": "2019",
+              "new": "2019-08-30"
+            },
+            "effective_date": {
+              "old": "2019",
+              "new": "2020-03-01"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01095-2002",
+          "fields": {
+            "status": {
+              "old": "现行",
+              "new": "废止"
+            },
+            "publish_date": {
+              "old": "2002",
+              "new": "2002-09-28"
+            },
+            "effective_date": {
+              "old": "2002",
+              "new": "2003-01-01"
+            }
+          }
+        }
+      ],
+      "new_candidates": [],
+      "errors": []
+    },
+    {
+      "run_at": "2026-12-11T03:08:11+00:00",
+      "mode": "live",
+      "checked": 40,
+      "fetched": 36,
+      "skipped": 4,
+      "updated": [
+        {
+          "standard_no": "GB/T 2910.4-2022",
+          "fields": {
+            "publish_date": {
+              "old": "2022",
+              "new": "2022-12-30"
+            },
+            "effective_date": {
+              "old": "2022",
+              "new": "2023-07-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.9-2024",
+          "fields": {
+            "publish_date": {
+              "old": "2024-04",
+              "new": "2024-03-15"
+            },
+            "effective_date": {
+              "old": "2024",
+              "new": "2024-10-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.20-2009",
+          "fields": {
+            "publish_date": {
+              "old": "2009",
+              "new": "2009-06-15"
+            },
+            "effective_date": {
+              "old": "2010",
+              "new": "2010-01-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 2910.22-2009",
+          "fields": {
+            "publish_date": {
+              "old": "2009",
+              "new": "2009-06-15"
+            },
+            "effective_date": {
+              "old": "2010",
+              "new": "2010-01-01"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01026-2017",
+          "fields": {
+            "publish_date": {
+              "old": "2017",
+              "new": "2017-04-12"
+            },
+            "effective_date": {
+              "old": "2017",
+              "new": "2017-10-01"
+            }
+          }
+        },
+        {
+          "standard_no": "GB/T 38015-2019",
+          "fields": {
+            "publish_date": {
+              "old": "2019",
+              "new": "2019-08-30"
+            },
+            "effective_date": {
+              "old": "2019",
+              "new": "2020-03-01"
+            }
+          }
+        },
+        {
+          "standard_no": "FZ/T 01095-2002",
+          "fields": {
+            "status": {
+              "old": "现行",
+              "new": "废止"
+            },
+            "publish_date": {
+              "old": "2002",
+              "new": "2002-09-28"
+            },
+            "effective_date": {
+              "old": "2002",
+              "new": "2003-01-01"
+            }
+          }
+        }
+      ],
+      "new_candidates": [],
+      "errors": []
+    },
+    {
+      "run_at": "2026-12-11T03:08:19+00:00",
+      "mode": "live",
+      "checked": 40,
+      "fetched": 36,
+      "skipped": 4,
+      "updated": [],
+      "new_candidates": [],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "last_run": "2026-12-11T07:24:48+00:00",
+  "note": "纯规则抓取；新标准仅列候选，不自动新增。ISO 站被 Cloudflare 拦截，按配置跳过。核验时间/历史每次更新，标准内容无变化则保留原值。",
+  "history": [
+    {
+      "run_at": "2026-12-11T07:24:48+00:00",
+      "display_at": "2026-12-11 15:24",
+      "mode": "live",
+      "checked": 40,
+      "fetched": 36,
+      "skipped": 4,
+      "updated": [],
+      "new_candidates": [],
+      "errors": []
+    }
+  ]
+}

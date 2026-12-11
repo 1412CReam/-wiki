@@ -608,6 +608,29 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
     scroll-behavior:auto!important;
   }
 }
+/* ---------- 未知成分：状态查图按钮与弹窗 ---------- */
+#view-ident .id-label{display:flex;align-items:center;gap:6px}
+#view-ident .id-label>span{flex:0 1 auto;min-width:0}
+#view-ident .id-helpbtn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border:2px solid var(--line);border-radius:6px;background:var(--brand-l);color:var(--brand-d);
+  font-size:10px;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 var(--line);line-height:1.4;white-space:nowrap}
+#view-ident .id-helpbtn:hover{background:var(--yellow);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--line)}
+#view-ident .id-helpbtn:active{transform:translate(2px,2px);box-shadow:none}
+#view-ident .id-helpbtn .q{display:inline-grid;place-items:center;width:13px;height:13px;border:2px solid currentColor;border-radius:50%;font-size:9px;line-height:1}
+#id-state-modal .mbox{width:min(920px,100%)}
+#id-state-modal .mimg{background:var(--paper-2);flex-direction:column;align-items:center;justify-content:flex-start;gap:8px}
+#id-state-modal .mimg .sche{width:100%;display:flex;align-items:center;justify-content:center}
+#id-state-modal .mimg .sche svg{width:100%;height:auto;max-height:62vh;display:block;border:3px solid var(--line);border-radius:10px;background:var(--paper)}
+#id-state-modal .mgroup{display:inline-block;font-size:11px;font-weight:900;color:var(--brand-d);background:var(--brand-l);border:2px solid var(--line);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+#id-state-modal .mtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#id-state-modal .mtag{font-size:11px;font-weight:900;color:var(--ink);background:var(--green-bg);border:2px solid var(--line);border-radius:6px;padding:2px 8px}
+#id-state-modal .mthumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#id-state-modal .mthumb{width:74px;border:3px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper);cursor:pointer;box-shadow:var(--sh-sm);padding:0}
+#id-state-modal .mthumb svg{width:100%;height:auto;display:block}
+#id-state-modal .mthumb span{display:block;font-size:10px;font-weight:900;color:var(--ink2);padding:4px 2px;text-align:center;line-height:1.2;border-top:2px solid var(--line)}
+#id-state-modal .mthumb.active{border-color:var(--brand-d);box-shadow:3px 3px 0 var(--brand-d)}
+#id-state-modal .mthumb:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--line)}
+#id-state-modal .mtip{font-size:12px;color:var(--muted);font-weight:700;margin-top:12px;border-top:3px dashed var(--brand-l);padding-top:10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -806,7 +829,7 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
               <div><label>弹性</label><select name="elastic"><option>未观察</option><option>几乎无</option><option>中等</option><option>高</option></select></div>
               <div><label>吸湿速度</label><select name="absorb"><option>未观察</option><option>快</option><option>慢</option><option>不吸</option></select></div>
               <div><label>静电</label><select name="static"><option>未观察</option><option>明显</option><option>无</option></select></div>
-              <div><label>水杯浮沉</label><select name="float"><option>未测</option><option>浮水面</option><option>沉底</option></select></div>
+              <div><label class="id-label"><span>水杯浮沉</span><button type="button" class="id-helpbtn" data-help="float"><i class="q">?</i>查图</button></label><select name="float"><option>未测</option><option>浮水面</option><option>沉底</option></select></div>
             </div>
           </div>
 
@@ -814,11 +837,11 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
             <h3><span class="id-num">3</span>燃烧观察</h3>
             <p class="id-hint">镊子夹取少量，通风处操作。重点记录气味和残渣形态，这两项权重最高。</p>
             <div class="id-grid three">
-              <div><label>近火反应</label><select name="melt"><option>未观察</option><option>不熔不缩</option><option>熔缩不滴</option><option>熔融滴落</option></select></div>
-              <div><label>离火燃烧</label><select name="burn"><option>未观察</option><option>离火快燃</option><option>离火慢燃</option><option>离火自熄</option></select></div>
-              <div><label>火焰</label><select name="flame"><option>未观察</option><option>黄焰</option><option>黄焰黑烟</option><option>浓黑烟</option><option>几乎无焰</option></select></div>
+              <div><label class="id-label"><span>近火反应</span><button type="button" class="id-helpbtn" data-help="melt"><i class="q">?</i>查图</button></label><select name="melt"><option>未观察</option><option>不熔不缩</option><option>熔缩不滴</option><option>熔融滴落</option></select></div>
+              <div><label class="id-label"><span>离火燃烧</span><button type="button" class="id-helpbtn" data-help="burn"><i class="q">?</i>查图</button></label><select name="burn"><option>未观察</option><option>离火快燃</option><option>离火慢燃</option><option>离火自熄</option></select></div>
+              <div><label class="id-label"><span>火焰</span><button type="button" class="id-helpbtn" data-help="flame"><i class="q">?</i>查图</button></label><select name="flame"><option>未观察</option><option>黄焰</option><option>黄焰黑烟</option><option>浓黑烟</option><option>几乎无焰</option></select></div>
               <div><label>气味</label><select name="odor"><option>未观察</option><option>纸味</option><option>烧毛发味</option><option>甜味</option><option>芳香味</option><option>辛辣味</option><option>芹菜味</option><option>蜡味</option><option>刺激性气味</option></select></div>
-              <div><label>残渣形态</label><select name="ash"><option>未观察</option><option>灰白细灰</option><option>黑色松脆珠</option><option>硬黑珠</option><option>浅褐硬珠</option><option>黑褐不规则珠</option><option>基本无残渣</option></select></div>
+              <div><label class="id-label"><span>残渣形态</span><button type="button" class="id-helpbtn" data-help="ash"><i class="q">?</i>查图</button></label><select name="ash"><option>未观察</option><option>灰白细灰</option><option>黑色松脆珠</option><option>硬黑珠</option><option>浅褐硬珠</option><option>黑褐不规则珠</option><option>基本无残渣</option></select></div>
               <div><label>出现两种以上不同残渣</label><select name="multiAsh"><option selected>未判断</option><option>是</option><option>否</option></select></div>
             </div>
           </div>
@@ -827,8 +850,8 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
             <h3><span class="id-num">4</span>显微镜观察 <span class="id-opt">选填</span></h3>
             <p class="id-hint">几十倍放大镜即可。形态特征一旦看到，基本可以直接锁定纤维类别。</p>
             <div class="id-grid">
-              <div><label>纵向形态</label><select name="longitudinal"><option>未观察</option><option>扁平带转曲</option><option>横节竖纹</option><option>鳞片覆盖</option><option>双丝并列</option><option>纵向沟槽</option><option>表面光滑</option></select></div>
-              <div><label>横截面</label><select name="section"><option>未观察</option><option>腰圆形</option><option>锯齿形</option><option>三角形</option><option>圆形</option><option>不规则</option></select></div>
+              <div><label class="id-label"><span>纵向形态</span><button type="button" class="id-helpbtn" data-help="longitudinal"><i class="q">?</i>查图</button></label><select name="longitudinal"><option>未观察</option><option>扁平带转曲</option><option>横节竖纹</option><option>鳞片覆盖</option><option>双丝并列</option><option>纵向沟槽</option><option>表面光滑</option></select></div>
+              <div><label class="id-label"><span>横截面</span><button type="button" class="id-helpbtn" data-help="section"><i class="q">?</i>查图</button></label><select name="section"><option>未观察</option><option>腰圆形</option><option>锯齿形</option><option>三角形</option><option>圆形</option><option>不规则</option></select></div>
             </div>
             <label class="id-check"><input name="microMixed" type="checkbox" value="1">镜检同时看到多种纤维形态</label>
           </div>
@@ -837,12 +860,12 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
             <h3><span class="id-num">5</span>溶解验证 <span class="id-opt">选填</span></h3>
             <p class="id-hint">按顺序逐级做，每步烘干称重。腐蚀性溶剂请在通风橱内操作。</p>
             <div class="id-grid three">
-              <div><label>丙酮 / 室温</label><select name="sol_acetone"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
-              <div><label>DMF / 加热</label><select name="sol_dmf"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
-              <div><label>浓甲酸 / 约 85%</label><select name="sol_formic"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
-              <div><label>5% 烧碱 / 煮沸</label><select name="sol_naoh"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
-              <div><label>75% 硫酸</label><select name="sol_sulfuric"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
-              <div><label>二甲苯 / 沸腾</label><select name="sol_xylene"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
+              <div><label class="id-label"><span>丙酮 / 室温</span><button type="button" class="id-helpbtn" data-help="sol"><i class="q">?</i>查图</button></label><select name="sol_acetone"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
+              <div><label class="id-label"><span>DMF / 加热</span><button type="button" class="id-helpbtn" data-help="sol"><i class="q">?</i>查图</button></label><select name="sol_dmf"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
+              <div><label class="id-label"><span>浓甲酸 / 约 85%</span><button type="button" class="id-helpbtn" data-help="sol"><i class="q">?</i>查图</button></label><select name="sol_formic"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
+              <div><label class="id-label"><span>5% 烧碱 / 煮沸</span><button type="button" class="id-helpbtn" data-help="sol"><i class="q">?</i>查图</button></label><select name="sol_naoh"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
+              <div><label class="id-label"><span>75% 硫酸</span><button type="button" class="id-helpbtn" data-help="sol"><i class="q">?</i>查图</button></label><select name="sol_sulfuric"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
+              <div><label class="id-label"><span>二甲苯 / 沸腾</span><button type="button" class="id-helpbtn" data-help="sol"><i class="q">?</i>查图</button></label><select name="sol_xylene"><option>未做</option><option>溶解</option><option>不溶</option><option>部分溶解</option></select></div>
             </div>
           </div>
 
@@ -957,6 +980,7 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 </main>
 
 <div class="atlas-modal" id="atlas-modal"><div class="mbox" id="atlas-mbox"></div></div>
+<div class="atlas-modal" id="id-state-modal"><div class="mbox" id="id-state-mbox"></div></div>
 
 <footer>纤维速查 · 成分的广度和对应关系优先 · 本地可离线使用</footer>
 
@@ -2326,6 +2350,162 @@ $('atlas-modal').addEventListener('click',function(e){if(e.target===this)closeMo
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 renderAtlasCats();
 renderAtlas();
+/* ===== 未知成分 · 反应状态示意图查图（程序化 SVG，风格与图片速查一致） ===== */
+(function(){
+  var modal=$('id-state-modal'), mbox=$('id-state-mbox');
+  if(!modal||!mbox)return;
+  function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var L='#4A3221',L2='#7A5B42',P='#FFFEFA',G='#F1E1BC',Y='#FFD84D',O='#F29A3C',GR='#5FAE7E',LG='#DFF3E2',CHAR='#2E2824',ASH='#9A8E7E',BROWN='#8A5A32',TAN='#C9A87C';
+
+  function label(t,x,y,size){return '<text x="'+x+'" y="'+y+'" font-size="'+(size||12)+'" font-weight="900" fill="'+L2+'" font-family="sans-serif">'+E(t)+'</text>'}
+  function cap(t){return label(t,20,231,11.5)}
+  function frame(title){
+    var s='<rect width="400" height="240" fill="'+P+'"/>';
+    for(var x=0;x<=400;x+=20)s+='<line x1="'+x+'" y1="26" x2="'+x+'" y2="240" stroke="'+G+'" stroke-width="1"/>';
+    for(var y=26;y<=240;y+=20)s+='<line x1="0" y1="'+y+'" x2="400" y2="'+y+'" stroke="'+G+'" stroke-width="1"/>';
+    s+='<rect width="400" height="26" fill="'+Y+'"/><line x1="0" y1="26" x2="400" y2="26" stroke="'+L+'" stroke-width="2"/>';
+    s+='<text x="10" y="18" font-size="13" font-weight="900" fill="'+L+'" font-family="sans-serif">'+E(title)+'</text>';
+    return s;
+  }
+  function svg(inner,title){return '<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">'+frame(title)+inner+'</svg>'}
+
+  function tweezers(x,y){
+    return '<path d="M22 '+(y-18)+' L'+x+' '+(y-6)+' M22 '+(y+18)+' L'+x+' '+(y+6)+'" stroke="'+L+'" stroke-width="5" stroke-linecap="round" fill="none"/>'
+      +'<path d="M22 '+(y-18)+' L22 '+(y+18)+'" stroke="'+L+'" stroke-width="4" stroke-linecap="round"/>'
+      +'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+O+'" stroke="'+L+'" stroke-width="1.5"/>';
+  }
+  function puff(x,y,s){return '<circle cx="'+x+'" cy="'+y+'" r="'+(12*s)+'" fill="'+CHAR+'" opacity=".8"/><circle cx="'+(x+11*s)+'" cy="'+(y-8*s)+'" r="'+(8*s)+'" fill="'+CHAR+'" opacity=".6"/>'}
+  function flame(x,y,s,smoke){
+    var o='';
+    if(smoke>=1){o+=puff(x+12,y-54*s,1);if(smoke>=2)o+=puff(x-14,y-74*s,.85)+puff(x+6,y-92*s,.7)}
+    o+='<path d="M'+x+' '+y+' C '+(x-15*s)+' '+(y-12*s)+', '+(x-13*s)+' '+(y-32*s)+', '+x+' '+(y-50*s)+' C '+(x+15*s)+' '+(y-30*s)+', '+(x+16*s)+' '+(y-10*s)+', '+x+' '+y+' Z" fill="'+Y+'" stroke="'+L+'" stroke-width="3" stroke-linejoin="round"/>';
+    o+='<path d="M'+x+' '+(y-5*s)+' C '+(x-8*s)+' '+(y-16*s)+', '+(x-6*s)+' '+(y-30*s)+', '+x+' '+(y-38*s)+' C '+(x+8*s)+' '+(y-28*s)+', '+(x+8*s)+' '+(y-14*s)+', '+x+' '+(y-5*s)+' Z" fill="#FFF6CF"/>';
+    return o;
+  }
+  function lamp(x,y){return '<rect x="'+(x-20)+'" y="'+(y-2)+'" width="40" height="30" rx="6" fill="'+LG+'" stroke="'+L+'" stroke-width="3"/><rect x="'+(x-8)+'" y="'+(y-12)+'" width="16" height="11" fill="'+O+'" stroke="'+L+'" stroke-width="2"/>'}
+  function bead(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+L+'" stroke-width="2.5"/><circle cx="'+(x-r*.3)+'" cy="'+(y-r*.35)+'" r="'+(r*.22)+'" fill="#FFFFFF" opacity=".75"/>'}
+  function dish(){return '<ellipse cx="200" cy="182" rx="126" ry="40" fill="#FFFFFF" stroke="'+L+'" stroke-width="3"/><ellipse cx="200" cy="176" rx="126" ry="40" fill="#FFFFFF" stroke="'+L+'" stroke-width="3"/>'}
+  function powder(x,y,c,n){var s='';for(var i=0;i<n;i++){var a=i*2.399,r=6+Math.sqrt(i)*3.2;s+='<circle cx="'+(x+Math.cos(a)*r)+'" cy="'+(y+Math.sin(a)*r*.45)+'" r="'+(1.6+(i%3)*.5)+'" fill="'+c+'"/>'}return s}
+  function beaker(liquid){return '<rect x="126" y="62" width="148" height="140" rx="8" fill="#FFFFFF" stroke="'+L+'" stroke-width="3"/><rect x="129" y="112" width="142" height="87" fill="'+(liquid||'#DCEEF3')+'"/><line x1="126" y1="112" x2="274" y2="112" stroke="'+L+'" stroke-width="2.5"/><path d="M126 62 h12 M262 62 h12" stroke="'+L+'" stroke-width="3"/>'}
+  function cup(){return '<path d="M128 66 h144 l-12 134 h-120 Z" fill="#FFFFFF" stroke="'+L+'" stroke-width="3"/><path d="M134 116 h132 l-8 80 h-116 Z" fill="#CFE8F2"/><line x1="134" y1="116" x2="266" y2="116" stroke="'+L+'" stroke-width="2.5"/>'}
+  function box(){return '<rect x="36" y="46" width="328" height="162" rx="12" fill="#FFFFFF" stroke="'+L+'" stroke-width="3"/>'}
+  function secBox(){return '<circle cx="200" cy="126" r="72" fill="#FFFFFF" stroke="'+L+'" stroke-width="3"/>'}
+
+  var DRAW={
+    '不熔不缩':function(){return lamp(200,214)+tweezers(190,98)+'<path d="M190 98 L208 152" stroke="'+O+'" stroke-width="10" stroke-linecap="round"/><path d="M190 98 L208 152" stroke="#FFE2B0" stroke-width="2.5" stroke-dasharray="6 5"/>'+flame(200,214,1.2,0)+cap('纤维保持原状，不熔不缩')},
+    '熔缩不滴':function(){return lamp(200,214)+tweezers(190,98)+'<path d="M190 98 C 212 106, 198 124, 216 132 C 232 140, 206 152, 214 160" stroke="'+O+'" stroke-width="9" stroke-linecap="round" fill="none"/>'+flame(200,214,1.2,0)+cap('卷缩成团，无熔滴')},
+    '熔融滴落':function(){return lamp(200,214)+tweezers(190,98)+'<path d="M190 98 C 208 112, 216 130, 220 148" stroke="'+O+'" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="227" cy="174" r="5" fill="'+O+'" stroke="'+L+'" stroke-width="2"/><circle cx="233" cy="196" r="4" fill="'+O+'" stroke="'+L+'" stroke-width="2"/>'+flame(200,214,1.2,0)+cap('熔融并有熔滴滴落')},
+    '离火快燃':function(){return tweezers(190,110)+'<path d="M190 110 C 214 118, 226 132, 232 148" stroke="'+O+'" stroke-width="9" stroke-linecap="round" fill="none"/>'+flame(232,150,1.3,0)+cap('离开火源仍快速燃烧')},
+    '离火慢燃':function(){return tweezers(190,110)+'<path d="M190 110 C 214 118, 226 132, 232 148" stroke="'+O+'" stroke-width="9" stroke-linecap="round" fill="none"/>'+flame(232,150,.6,0)+cap('离开火源后缓慢燃烧')},
+    '离火自熄':function(){return tweezers(190,110)+'<path d="M190 110 C 214 118, 226 132, 232 148" stroke="'+O+'" stroke-width="9" stroke-linecap="round" fill="none"/>'+puff(240,132,.9)+cap('离开火源后自行熄灭')},
+    '黄焰':function(){return flame(210,204,1.9,0)+lamp(210,214)+cap('黄色火焰，明亮')},
+    '黄焰黑烟':function(){return flame(210,204,1.9,1)+lamp(210,214)+cap('黄色火焰，伴黑烟')},
+    '浓黑烟':function(){return flame(210,204,1.7,2)+lamp(210,214)+cap('燃烧放出大量黑烟')},
+    '几乎无焰':function(){return flame(210,204,.35,0)+lamp(210,214)+cap('火焰很小或几乎无焰')},
+    '灰白细灰':function(){return dish()+powder(200,168,ASH,26)+cap('灰白色细软粉末')},
+    '黑色松脆珠':function(){return dish()+bead(180,168,13,CHAR)+bead(214,166,11,CHAR)+bead(200,178,9,CHAR)+'<path d="M180 155 l8 12 l-10 10" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity=".8"/>'+cap('黑色松脆珠，一捻即碎')},
+    '硬黑珠':function(){return dish()+bead(200,166,19,CHAR)+cap('黑色玻璃状硬珠，不易压碎')},
+    '浅褐硬珠':function(){return dish()+bead(200,166,18,BROWN)+cap('浅褐色硬珠，不易压碎')},
+    '黑褐不规则珠':function(){return dish()+'<path d="M170 180 l10 -16 l18 -4 l12 10 l-6 16 l-20 4 Z" fill="'+CHAR+'" stroke="'+L+'" stroke-width="2.5"/><path d="M212 172 l12 -10 l16 6 l-2 16 l-16 2 Z" fill="#4A352A" stroke="'+L+'" stroke-width="2.5"/>'+cap('黑褐色不规则硬块')},
+    '基本无残渣':function(){return dish()+cap('燃烧后几乎无残渣')},
+    '溶解':function(){return beaker('#DCEEF3')+'<circle cx="160" cy="140" r="3" fill="#FFFFFF" opacity=".8"/><circle cx="230" cy="160" r="2.5" fill="#FFFFFF" opacity=".8"/>'+cap('纤维完全溶解，液体均匀')},
+    '不溶':function(){return beaker('#E8F1F4')+'<path d="M150 180 C 170 168, 190 186, 210 174 S 244 184, 252 176" stroke="'+O+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M152 190 C 176 180, 200 196, 226 186" stroke="'+TAN+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+cap('纤维形态完整，不溶解')},
+    '部分溶解':function(){return beaker('#E3EDF0')+'<path d="M154 184 C 176 174, 196 190, 216 180" stroke="'+O+'" stroke-width="7" fill="none" stroke-linecap="round"/>'+powder(214,148,'#C7B8A0',10)+cap('部分溶解，仍有残留')},
+    '浮水面':function(){return cup()+'<path d="M160 116 C 190 108, 214 122, 246 114" stroke="'+O+'" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M170 112 C 196 104, 220 118, 240 110" stroke="#FFE2B0" stroke-width="2.5" fill="none"/>'+cap('浮于水面（密度小于水）')},
+    '沉底':function(){return cup()+'<path d="M160 194 C 186 186, 214 198, 244 190" stroke="'+O+'" stroke-width="8" fill="none" stroke-linecap="round"/>'+cap('沉入水底（密度大于水）')},
+    '扁平带转曲':function(){return box()+'<path d="M56 124 C 96 88, 136 158, 176 122 S 256 88, 344 126" stroke="'+GR+'" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M56 124 C 96 88, 136 158, 176 122 S 256 88, 344 126" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".8"/>'+cap('纵向：扁平带状，有天然转曲')},
+    '横节竖纹':function(){return box()+'<path d="M56 124 H344" stroke="'+GR+'" stroke-width="13" stroke-linecap="round"/><path d="M56 120 H344 M56 128 H344" stroke="#3E7F57" stroke-width="1.6"/>'+[110,170,230,290].map(function(x){return '<line x1="'+x+'" y1="112" x2="'+(x+3)+'" y2="136" stroke="'+L+'" stroke-width="2.5"/>'}).join('')+cap('纵向：表面有横节与竖纹')},
+    '鳞片覆盖':function(){return box()+'<path d="M56 124 H344" stroke="'+TAN+'" stroke-width="13" stroke-linecap="round"/>'+[80,116,152,188,224,260,296,332].map(function(x){return '<path d="M'+x+' 113 q 18 12 34 0" stroke="'+L+'" stroke-width="2" fill="none"/>'}).join('')+cap('纵向：表面覆盖鳞片')},
+    '双丝并列':function(){return box()+'<path d="M56 114 H344" stroke="'+GR+'" stroke-width="9" stroke-linecap="round"/><path d="M56 136 H344" stroke="'+GR+'" stroke-width="9" stroke-linecap="round"/>'+cap('纵向：两根丝并列')},
+    '纵向沟槽':function(){return box()+'<path d="M56 124 H344" stroke="'+GR+'" stroke-width="15" stroke-linecap="round"/><path d="M56 122 H344 M56 128 H344" stroke="#3E7F57" stroke-width="2"/>'+cap('纵向：表面有沟槽')},
+    '表面光滑':function(){return box()+'<path d="M56 124 H344" stroke="'+GR+'" stroke-width="14" stroke-linecap="round"/><path d="M56 121 H344" stroke="#FFFFFF" stroke-width="3" opacity=".8"/>'+cap('纵向：表面光滑')},
+    '腰圆形':function(){return secBox()+'<ellipse cx="200" cy="126" rx="42" ry="27" fill="'+GR+'" stroke="'+L+'" stroke-width="3"/><ellipse cx="200" cy="126" rx="16" ry="9" fill="#FFFFFF" stroke="'+L+'" stroke-width="2"/>'+cap('横截面：腰圆形，有中腔')},
+    '锯齿形':function(){return secBox()+'<path d="M158 126 l8 -18 l10 12 l10 -14 l10 14 l10 -12 l8 18 l-8 18 l-10 -12 l-10 14 l-10 -14 l-10 12 Z" fill="'+GR+'" stroke="'+L+'" stroke-width="2.5"/>'+cap('横截面：锯齿形')},
+    '三角形':function(){return secBox()+'<path d="M200 88 L236 154 L164 154 Z" fill="'+GR+'" stroke="'+L+'" stroke-width="3"/>'+cap('横截面：不规则三角形')},
+    '圆形':function(){return secBox()+'<circle cx="200" cy="126" r="34" fill="'+GR+'" stroke="'+L+'" stroke-width="3"/>'+cap('横截面：圆形或近圆形')},
+    '不规则':function(){return secBox()+'<path d="M172 100 L212 92 L232 122 L214 158 L176 152 L162 124 Z" fill="'+GR+'" stroke="'+L+'" stroke-width="3"/>'+cap('横截面：不规则形状')}
+  };
+
+  var STATES={
+    melt:{title:'近火反应',keys:['不熔不缩','熔缩不滴','熔融滴落']},
+    burn:{title:'离火燃烧',keys:['离火快燃','离火慢燃','离火自熄']},
+    flame:{title:'火焰状态',keys:['黄焰','黄焰黑烟','浓黑烟','几乎无焰']},
+    ash:{title:'残渣形态',keys:['灰白细灰','黑色松脆珠','硬黑珠','浅褐硬珠','黑褐不规则珠','基本无残渣']},
+    sol:{title:'溶解状态',keys:['溶解','不溶','部分溶解']},
+    float:{title:'水杯浮沉',keys:['浮水面','沉底']},
+    longitudinal:{title:'纵向形态 · 镜检',keys:['扁平带转曲','横节竖纹','鳞片覆盖','双丝并列','纵向沟槽','表面光滑']},
+    section:{title:'横截面 · 镜检',keys:['腰圆形','锯齿形','三角形','圆形','不规则']}
+  };
+
+  var INFO={
+    '不熔不缩':{d:'镊子夹持少量纤维缓缓移近火焰，纤维保持原有形态，不卷缩、不熔融，仍停留在原位置。',f:['棉','麻','粘胶纤维'],t:'纤维素纤维的典型表现。常伴黄色火焰、烧纸或烧草味，燃后为灰白细灰。'},
+    '熔缩不滴':{d:'靠近火焰时纤维卷缩、软化熔融并聚成一团，但熔体不向下滴落。',f:['涤纶','锦纶','腈纶','醋酸纤维','氨纶'],t:'合成纤维常见表现。与「熔融滴落」的关键区别在于是否出现熔滴。'},
+    '熔融滴落':{d:'纤维受热熔融，软化部分因重力形成熔滴落下，冷却后结成硬珠。',f:['涤纶','锦纶','丙纶','氨纶'],t:'熔滴温度高易烫伤，须用镊子夹持并远离皮肤；滴落物冷却后的颜色与硬度可辅助判别。'},
+    '离火快燃':{d:'移开火源后纤维仍能继续快速燃烧，火焰明显，燃烧持续到纤维耗尽。',f:['棉','麻','粘胶纤维','涤纶','腈纶','丙纶'],t:'续燃快慢是燃烧法的重要分项，记录时以移开火源后的第一反应为准。'},
+    '离火慢燃':{d:'移开火源后燃烧速度明显变慢，火焰小，燃烧过程较为缓慢。',f:['羊毛','蚕丝','锦纶'],t:'蛋白质纤维与部分合成纤维可出现；常与自熄现象同时描述。'},
+    '离火自熄':{d:'移开火源后火焰很快自行熄灭，不能维持持续燃烧。',f:['羊毛','蚕丝','锦纶'],t:'自熄常提示蛋白质纤维或含卤素、阻燃整理样品，需结合气味与残渣确认。'},
+    '黄焰':{d:'燃烧时火焰呈黄色、较明亮，通常伴有较均匀的燃烧。',f:['棉','麻','粘胶纤维','涤纶'],t:'纤维素纤维多为明亮黄焰；涤纶等也可呈黄焰但常带黑烟，需结合烟与气味判断。'},
+    '黄焰黑烟':{d:'火焰呈黄色，同时伴有明显黑烟，烟量中等。',f:['涤纶'],t:'涤纶的典型组合：熔缩燃烧、黄焰黑烟、芳香味或甜味、黑色硬珠。'},
+    '浓黑烟':{d:'燃烧时产生大量浓黑烟，烟柱明显，火焰常被烟遮蔽。',f:['腈纶'],t:'腈纶燃烧特征突出：先软化熔缩、冒浓黑烟、辛辣味，残渣为黑褐不规则硬块。'},
+    '几乎无焰':{d:'纤维熔融燃烧但火焰很小，甚至几乎看不到明火。',f:['锦纶'],t:'锦纶常表现为熔融卷缩、白烟、芹菜味或氨味，残渣为浅褐硬珠。'},
+    '灰白细灰':{d:'燃烧后留下灰白色、细软的絮状或粉末状灰烬，量少，手指轻触即散。',f:['棉','麻','粘胶纤维'],t:'纤维素纤维的典型残渣。麻的灰烬颜色通常比棉略深；粘胶燃速更快、灰更少。'},
+    '黑色松脆珠':{d:'残渣为黑色珠状或块状，结构松脆，手指一压即碎成粉末。',f:['羊毛','蚕丝'],t:'蛋白质纤维的典型残渣，常伴烧毛发味。蚕丝燃烧时有轻微嘶嘶声，残渣黑褐颗粒。'},
+    '硬黑珠':{d:'残渣为黑色玻璃状硬珠，表面有光泽，手指不易压碎。',f:['涤纶','醋酸纤维'],t:'熔融后冷却形成的硬质珠粒，是区分合成纤维与纤维素纤维的关键证据。'},
+    '浅褐硬珠':{d:'残渣呈浅褐色或棕褐色硬珠，质地坚硬，不易研碎。',f:['锦纶'],t:'锦纶残渣颜色较涤纶浅，配合芹菜味或氨味可提高判断置信度。'},
+    '黑褐不规则珠':{d:'残渣为黑褐色、形状不规则的硬块，边缘不圆整，质地较脆。',f:['腈纶'],t:'腈纶残渣形态不规则，与涤纶、锦纶的圆形硬珠有明显区别。'},
+    '基本无残渣':{d:'纤维燃烧后几乎不留下可见残渣，仅有极少量痕迹。',f:['丙纶','氨纶'],t:'常见于聚烯烃类纤维；丙纶还能浮于水面，可作为辅助证据。'},
+    '溶解':{d:'纤维在指定溶剂与条件下完全消失，液体呈均匀状态，容器底部无固体残留。',f:['二醋酸纤维-丙酮','腈纶/氨纶-DMF','锦纶-甲酸','羊毛/蚕丝-烧碱','棉/麻/粘胶-硫酸','丙纶-二甲苯'],t:'溶解法按选择性顺序逐级进行，每步都要烘干称重；溶解结果需结合原样形态与残渣综合判断。'},
+    '不溶':{d:'纤维在溶剂中保持原有形态，不发生明显溶解，液体基本澄清，固体仍可完整取出。',f:['涤纶-多数溶剂','丙纶-甲酸/丙酮','棉-丙酮/DMF'],t:'「不溶」是逐级溶解法中的重要排除项，可帮助确认耐溶剂组分。注意区分「不溶」与「部分溶解」。'},
+    '部分溶解':{d:'纤维仅部分溶解，液体变浑浊或呈絮状，仍有未溶纤维或胶状残留。',f:['混纺样品','涂层或整理样品','部分改性的合成纤维'],t:'部分溶解常提示混纺、涂层或结构不均一，建议进一步分级溶解或结合仪器分析。'},
+    '浮水面':{d:'将纤维投入水中，样品浮于水面而不下沉。',f:['丙纶'],t:'丙纶密度约 0.90，是常见纤维中唯一浮于水面的品种，配合蜡味可较快确认。'},
+    '沉底':{d:'纤维投入水中后下沉至杯底。',f:['棉','麻','羊毛','蚕丝','涤纶','锦纶','腈纶','粘胶'],t:'绝大多数常见纤维密度大于水，沉底只能作为排除性证据，不能单独定种。'},
+    '扁平带转曲':{d:'显微镜下纤维呈扁平带状，沿长度方向有天然的螺旋状转曲。',f:['棉'],t:'天然转曲是棉纤维最具辨识度的纵向特征，与横截面腰圆形、中腔配合使用。'},
+    '横节竖纹':{d:'纵向可见横向节纹与纵向条纹，纤维较平直。',f:['麻（苎麻、亚麻）'],t:'苎麻横节明显，常伴竖纹；麻类纤维整体比棉更平直、少转曲。'},
+    '鳞片覆盖':{d:'纤维表面覆盖一层层叠瓦状鳞片，边缘常呈锯齿状。',f:['羊毛','羊绒','马海毛','骆驼绒'],t:'鳞片是毛类纤维的专属特征；鳞片薄而紧贴者多为山羊绒等细毛。'},
+    '双丝并列':{d:'视野中可见两根纤维并列并行，各自保持独立形态。',f:['双组分纤维','并列型复合纤维'],t:'双丝并列既可见于复合纤维，也可能是两根单纤维并排，需结合横截面确认。'},
+    '纵向沟槽':{d:'纤维表面沿长度方向出现一条或多条明显沟槽。',f:['异形截面合成纤维','粘胶（部分）'],t:'沟槽多为异形喷丝板产物，常带来光泽、导湿等性能差异。'},
+    '表面光滑':{d:'纤维表面平整光滑，无明显转曲、节纹或鳞片。',f:['涤纶','锦纶','丙纶','氨纶','玻璃纤维'],t:'表面光滑是多数合成纤维与无机纤维的共性，须结合横截面和燃烧、溶解证据定种。'},
+    '腰圆形':{d:'横截面呈腰圆形或腰子形，中央可见明显中腔，部分有裂缝。',f:['棉','麻'],t:'腰圆形加中腔是棉、麻的典型截面；棉的中腔较大，苎麻常伴裂缝。'},
+    '锯齿形':{d:'横截面边缘呈锯齿状，轮廓不规则。',f:['粘胶纤维','部分再生纤维'],t:'锯齿形截面是普通粘胶的常见特征，配合燃烧快、灰少可进一步确认。'},
+    '三角形':{d:'横截面呈三角形或近似三角形，边角较分明。',f:['桑蚕丝','部分异形涤纶'],t:'三角形截面赋予蚕丝柔和而独特的光泽，是重要的形态学证据。'},
+    '圆形':{d:'横截面呈圆形或接近圆形，轮廓规整。',f:['羊毛','涤纶','锦纶','丙纶'],t:'圆形截面常见于合成纤维与部分毛类，需结合纵向鳞片、燃烧与溶解结果区分。'},
+    '不规则':{d:'横截面形状不规则，边缘起伏，无明显几何规律。',f:['蚕丝（柞蚕丝）','部分再生纤维','异形纤维'],t:'不规则截面单独判别力有限，应与纵向形态及其他试验结果联合判断。'}
+  };
+
+  var currentGroup='';
+  function render(k){
+    var cfg=STATES[currentGroup],info=INFO[k]||{};
+    var thumbs=cfg.keys.map(function(key){
+      return '<button type="button" class="mthumb'+(key===k?' active':'')+'" data-k="'+E(key)+'">'+(DRAW[key]?svg(DRAW[key](),key):'')+'<span>'+E(key)+'</span></button>';
+    }).join('');
+    mbox.innerHTML='<button class="mclose" id="id-state-close" aria-label="关闭">✕</button>'
+      +'<div class="mgrid"><div class="mimg"><div class="sche">'+(DRAW[k]?svg(DRAW[k](),cfg.title+' · '+k):'')+'</div>'
+      +'<div class="mthumbs">'+thumbs+'</div></div>'
+      +'<div class="minfo"><span class="mgroup">'+E(cfg.title)+'</span>'
+      +'<h3>'+E(k)+'</h3>'
+      +'<dt>状态说明</dt><dd>'+E(info.d||'—')+'</dd>'
+      +'<dt>常见对应纤维</dt><dd><div class="mtags">'+(info.f||[]).map(function(x){return '<span class="mtag">'+E(x)+'</span>'}).join('')+'</div></dd>'
+      +'<dt>判别要点</dt><dd>'+E(info.t||'—')+'</dd>'
+      +'<div class="mtip">示意图为程序化绘制的状态示例，用于对照观察要点；实际判定请结合燃烧、镜检、溶解等多方面证据，并以实验室检测结果为准。</div>'
+      +'</div></div>';
+    mbox.querySelectorAll('.mthumb').forEach(function(b){b.onclick=function(){render(b.dataset.k)}});
+    $('id-state-close').onclick=close;
+    var s=mbox.querySelector('.sche svg');
+    if(s)s.setAttribute('preserveAspectRatio','xMidYMid meet');
+  }
+  function open(g,btn){
+    var cfg=STATES[g];if(!cfg)return;
+    var sel=btn&&btn.parentNode&&btn.parentNode.parentNode?btn.parentNode.parentNode.querySelector('select'):null;
+    var v=sel?sel.value:'';
+    currentGroup=g;
+    render(cfg.keys.indexOf(v)>=0?v:cfg.keys[0]);
+    modal.classList.add('open');
+  }
+  function close(){modal.classList.remove('open')}
+  document.querySelectorAll('#view-ident .id-helpbtn').forEach(function(b){b.onclick=function(){open(b.dataset.help,b)}});
+  modal.addEventListener('click',function(e){if(e.target===this)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+})();
 })();
 
 </script>

@@ -1,0 +1,55 @@
+name: 每月更新标准号
+
+on:
+  # 每月 1 号 北京时间 09:00（UTC 01:00）自动运行
+  schedule:
+    - cron: '0 1 1 * *'
+  # 支持在 Actions 页面手动触发测试
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 整理文件位置
+        run: |
+          mkdir -p scripts
+          cp crawl_standards.py scripts/
+          cp requirements.txt scripts/
+          echo "文件已就位"
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install -r scripts/requirements.txt
+
+      - name: 运行纯规则抓取
+        id: crawl
+        run: |
+          python scripts/crawl_standards.py --verbose | tee crawl.log
+          changed=$(grep '^CHANGED=' crawl.log | tail -n1 | cut -d= -f2)
+          echo "changed=${changed:-0}" >> "$GITHUB_OUTPUT"
+          rm -f crawl.log
+
+      - name: 提交变更
+        if: steps.crawl.outputs.changed == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/crawl-report.json
+          if git diff --cached --quiet; then
+            echo "无实际变更，跳过提交"
+          else
+            git commit -m "chore: 标准状态月度更新 $(date -u +%Y-%m-%d)"
+            git push
+          fi

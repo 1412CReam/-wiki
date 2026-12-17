@@ -43,7 +43,7 @@ body{
     repeating-linear-gradient(90deg, rgba(120,80,40,.045) 0 1px, transparent 1px 8px);
   color:var(--ink);
   font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
-  font-size:14px;line-height:1.6;-webkit-font-smoothing:none;
+  font-size:18px;line-height:1.6;-webkit-font-smoothing:none;
 }
 a{color:var(--brand-d);text-decoration:none;font-weight:700}
 a:hover{text-decoration:underline}
@@ -61,10 +61,128 @@ button,input,select{font-family:inherit;font-size:inherit;color:var(--ink)}
   -webkit-text-stroke:1.2px var(--line);text-shadow:2px 2px 0 rgba(74,50,33,.35)}
 .brand p{margin:3px 0 0;font-size:12px;font-weight:700;color:var(--paper-2);text-shadow:1px 1px 0 var(--ink)}
 .spacer{flex:1}
-.stat{display:flex;gap:10px;flex-wrap:wrap}
-.stat div{background:var(--paper);border:3px solid var(--line);box-shadow:var(--sh-sm);border-radius:11px;padding:6px 12px;text-align:center;min-width:74px}
-.stat b{display:block;font-size:19px;line-height:1.1;color:var(--brand-d);font-weight:900}
-.stat span{font-size:10px;color:var(--ink2);font-weight:700}
+
+/* ---------- 1.4.7 新增：右上角三个功能按钮（使用说明 / 设置 / 登录） ---------- */
+.hd-actions{display:flex;align-items:center;gap:11px;flex:none}
+.hd-btn{position:relative;width:40px;height:40px;display:grid;place-items:center;
+  background:var(--paper);border:3px solid var(--line);border-radius:11px;box-shadow:var(--sh-sm);
+  color:var(--brand-d);cursor:pointer;padding:0;transition:transform .08s,box-shadow .08s}
+.hd-btn:hover{background:var(--yellow);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--line)}
+.hd-btn:active{transform:translate(2px,2px);box-shadow:none}
+.hd-btn:focus-visible{outline:3px solid var(--brand-d);outline-offset:3px}
+.hd-btn .ico-lg{width:22px;height:22px;margin:0;color:var(--brand-d)}
+.gear-hole{fill:var(--paper)}
+.hd-letter{display:none;font-size:17px;font-weight:900;color:var(--paper);background:var(--brand-d);
+  width:26px;height:26px;border:2px solid var(--line);border-radius:7px;place-items:center}
+.hd-btn.logged .hd-user-ico{display:none}
+.hd-btn.logged .hd-letter{display:grid}
+/* 自定义 tooltip：米白底 / 描边 / 硬阴影，移入或键盘聚焦时显示 */
+.hd-tip{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;background:var(--paper);color:var(--ink);border:3px solid var(--line);
+  border-radius:8px;box-shadow:var(--sh-sm);padding:5px 9px;font-size:12px;font-weight:900;
+  opacity:0;visibility:hidden;pointer-events:none;z-index:60;transition:opacity .1s}
+.hd-btn:hover .hd-tip,.hd-btn:focus .hd-tip,.hd-btn:focus-visible .hd-tip{opacity:1;visibility:visible}
+html.no-tip .hd-tip{display:none!important}
+/* 登录后的下拉小菜单（退出登录） */
+.hd-user-wrap{position:relative;display:flex}
+.hd-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:150px;display:none;
+  flex-direction:column;gap:6px;background:var(--paper);border:3px solid var(--line);
+  border-radius:11px;box-shadow:var(--sh);padding:10px;z-index:70}
+.hd-menu.open{display:flex}
+.hd-menu-name{font-size:12px;font-weight:900;color:var(--brand-d);border-bottom:2px dashed var(--brand-l);padding-bottom:6px}
+.hd-menu button{background:var(--brand-l);border:2px solid var(--line);border-radius:8px;
+  padding:6px 10px;font-weight:900;cursor:pointer;color:var(--ink)}
+.hd-menu button:hover{background:var(--yellow)}
+
+/* ---------- 主题 / 字号 / AI 提示开关（设置面板即时生效） ---------- */
+html[data-theme="dark"]{
+  --bg:#2B231C;--paper:#3B3027;--paper-2:#46382C;--ink:#FFF3D6;--ink2:#E7D5B7;--muted:#D3C0A3;
+  --line:#17100B;--brand:#F29A3C;--brand-d:#FFC078;--brand-l:#5C442B;--yellow:#FFD84D;
+  --green:#8FD9A8;--green-bg:#244434;--red:#FF9E8E;--red-bg:#4A2B27;--amber:#FFD07A;--amber-bg:#49391E;
+  --sh:4px 4px 0 #17100B;--sh-sm:3px 3px 0 #17100B;--sh-lg:6px 6px 0 #17100B;
+  background-image:repeating-linear-gradient(0deg,rgba(255,240,210,.035) 0 1px,transparent 1px 8px),
+                   repeating-linear-gradient(90deg,rgba(255,240,210,.035) 0 1px,transparent 1px 8px);
+}
+html[data-theme="eye"]{
+  --bg:#ECE6D7;--paper:#F6F1E4;--paper-2:#F0E9DA;--ink:#463E34;--ink2:#665C4D;--muted:#7A7060;
+  --line:#6B6152;--brand:#C68C57;--brand-d:#8A5F33;--brand-l:#E6D8BF;--yellow:#E6D69B;
+  --green:#5C8A6A;--green-bg:#DEE8DC;--red:#B56B5E;--red-bg:#EEDCD8;--amber:#9C7538;--amber-bg:#EFE4CC;
+  --sh:4px 4px 0 #6B6152;--sh-sm:3px 3px 0 #6B6152;--sh-lg:6px 6px 0 #6B6152;
+}
+html[data-font="small"] body{font-size:16px}
+html[data-font="medium"] body{font-size:18px}
+html[data-font="large"] body{font-size:20px}
+/* ---------- 1.4.7：全局字号放大后的同步适配（长文本 / 表格 / 提示 / 分页） ---------- */
+.ui-hint,.brand p,footer{font-size:14px}
+.fld span,.set-row>label,.pager .pg-info,.result-head,.d-head .en,.blend-head .sub,.ratio-total,.id-hint{font-size:14.5px}
+.ui-err,.ui-ok,.note,.res-note,.callout,.ai-cta p,.ai-note li,.ratio-warn,.id-warn,.dsec h4,.kv,.comp-box,.id-verdict .t,.id-sub,.id-cand .row,.id-sec h4{font-size:14.5px}
+.srcs,.std-grid,.std-scope,.std-tip,.st,.badge,.blend-tip,.br-name small,.id-opt,.id-evi{font-size:12.5px}
+.tbl,.tbl-wrap .tbl td,.preview table,.preview .pb,.std-history,#view-ident ol,#view-ident ul{font-size:14px}
+.fcard h3{font-size:18px}
+.fcard .en,.fcard .cat{font-size:12.5px}
+.fcard .comp{font-size:14px}
+.fcard .tail{font-size:11.5px}
+.cat,.subtab,.fchip,.selbtn,.btn.mini{font-size:14px}
+.searchbar input{font-size:16.5px}
+.pager .pg-btn{min-width:38px;height:36px;padding:0 10px;font-size:13.5px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(198px,1fr));gap:14px}
+.tabs .wrap{flex-wrap:wrap;overflow-x:visible;gap:10px}
+.tabs button{white-space:nowrap}
+.known-toolbar .searchbar{flex-basis:460px;min-width:300px}
+.subtabs{gap:8px}
+.ui-box{max-width:100%;overflow-wrap:anywhere}
+.ui-box.narrow{width:min(470px,100%)}
+.ui-box .ui-title{font-size:24px}
+.ui-box h2{font-size:21px}
+.ui-box h3{font-size:18px}
+.ui-box li{font-size:15px}
+.hd-tip{max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.35}
+.hd-btn.logged .hd-tip{left:auto;right:0;transform:none;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(260px,calc(100vw - 36px))}
+/* ---------- 1.4.7：权限锁定态（灰化 + 小标签，保留点击以弹统一提示） ---------- */
+.perm-locked{opacity:.5;filter:grayscale(.9);cursor:not-allowed}
+.tabs button.perm-locked,.subtab.perm-locked{background:var(--paper-2)!important;color:var(--muted)!important}
+.free-allowed{cursor:pointer}
+.free-badge{display:none;margin-top:8px;padding:4px 10px;background:var(--brand-l);border:2px solid var(--line);border-radius:8px;box-shadow:2px 2px 0 var(--line);font-size:13px;font-weight:900;color:var(--brand-d)}
+.lock-tag{display:inline-block;margin-left:6px;padding:1px 6px;border:2px solid currentColor;border-radius:6px;font-size:10px;line-height:1.2;font-weight:900;white-space:nowrap;vertical-align:2px}
+.lock-tag.guest-lock{background:var(--yellow);color:var(--ink)}
+.lock-tag.admin-lock{background:var(--brand-l);color:var(--brand-d)}
+.lock-tag.free-left{background:var(--paper-2);color:var(--brand-d)}
+.perm-msg{margin:4px 0 10px;font-size:19px;font-weight:900;color:var(--brand-d)}
+/* 仅隐藏 AI 提示条与补充说明，不隐藏 AI识图 页面及其免责声明 */
+html.hide-ai .ai-cta,html.hide-ai .blend-tip,html.hide-ai .ai-note-h,html.hide-ai .ai-note-tip{display:none!important}
+
+/* ---------- 1.4.7 新增：通用弹层（使用说明 / 设置 / 登录注册） ---------- */
+.ui-mask{position:fixed;inset:0;background:rgba(74,50,33,.62);display:none;
+  align-items:center;justify-content:center;z-index:120;padding:18px}
+.ui-mask.open{display:flex}
+.ui-box{background:var(--paper);border:4px solid var(--line);border-radius:18px;box-shadow:var(--sh-lg);
+  width:min(760px,100%);max-height:88vh;overflow:auto;position:relative;padding:24px 26px 26px}
+.ui-box.narrow{width:min(430px,100%)}
+.ui-close{position:absolute;right:14px;top:12px;width:36px;height:36px;border:3px solid var(--line);
+  border-radius:9px;background:var(--yellow);font-size:17px;font-weight:900;cursor:pointer;box-shadow:var(--sh-sm);z-index:2}
+.ui-box .ui-title{margin:0 46px 16px 0;font-size:22px;font-weight:900;color:var(--ink);-webkit-text-stroke:.4px var(--line)}
+.ui-box h2{margin:18px 0 8px;font-size:19px;font-weight:900;color:var(--brand-d)}
+.ui-box h3{margin:16px 0 8px;font-size:16px;font-weight:900;color:var(--brand-d)}
+.ui-box ul{margin:8px 0;padding-left:22px}
+.ui-box li{margin:6px 0}
+.ui-tabs{display:flex;gap:8px;margin-bottom:16px}
+.ui-tabs button{flex:1;padding:9px;border:3px solid var(--line);border-radius:10px;background:var(--paper-2);
+  font-weight:900;cursor:pointer;box-shadow:var(--sh-sm)}
+.ui-tabs button.active{background:var(--brand);color:var(--paper)}
+.set-group{border-top:3px dashed var(--brand-l);padding-top:14px;margin-top:16px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
+.set-row>label{font-weight:900;font-size:14px}
+.set-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;border-top:3px dashed var(--brand-l);padding-top:16px}
+.fld{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.fld span{font-size:12px;font-weight:900;color:var(--ink2)}
+.fld input{width:100%;padding:10px 12px;border:3px solid var(--line);border-radius:10px;
+  background:var(--paper-2);font-weight:700;outline:none}
+.fld input:focus{border-color:var(--brand-d);box-shadow:3px 3px 0 var(--brand-d)}
+.ui-err{min-height:20px;color:var(--red);font-weight:900;font-size:13px;margin:6px 0}
+.ui-ok{min-height:20px;color:var(--green);font-weight:900;font-size:13px;margin:6px 0}
+.ui-hint{font-size:12px;color:var(--muted);font-weight:700;line-height:1.6}
+.acc-box{background:var(--brand-l);border:3px dashed var(--line);border-radius:11px;padding:12px;margin-top:12px}
+.acc-box b{font-size:22px;letter-spacing:2px;color:var(--brand-d)}
 
 /* ---------- tabs ---------- */
 .tabs{background:var(--paper-2);border-bottom:4px solid var(--line);position:sticky;top:0;z-index:20}
@@ -449,6 +567,8 @@ footer{text-align:center;color:var(--ink2);font-weight:700;font-size:12px;paddin
 .selpanel::-webkit-scrollbar{width:11px}
 .selpanel::-webkit-scrollbar-track{background:var(--brand-l);border:2px solid var(--line);border-radius:6px}
 .selpanel::-webkit-scrollbar-thumb{background:var(--brand);border:2px solid var(--line);border-radius:6px}
+/* 分类下拉（混合纤维 / 图片速查）：与快速查询一致，限制宽度避免撑满整行 */
+.cats-drop{width:100%;max-width:360px;margin-bottom:16px}
 
 /* ============================================================
    未知成分快速检索（集成自 fiber-id-framework，像素治愈系换肤）
@@ -528,7 +648,6 @@ footer{text-align:center;color:var(--ink2);font-weight:700;font-size:12px;paddin
 .acard .aimg .sche{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .acard .aimg .sche svg{width:100%;height:100%;display:block}
 .acard .aimg .tag{position:absolute;left:8px;top:8px;background:var(--paper);border:2px solid var(--line);border-radius:6px;font-size:10px;font-weight:900;padding:2px 7px;box-shadow:2px 2px 0 var(--line)}
-.acard .aimg .tag.real{background:var(--green-bg);color:var(--ink)}
 /* 形态特征标签：固定在右上角，不遮挡图片主体 */
 .acard .aimg .ftag,.atlas-modal .mimg .ftag{position:absolute;right:8px;top:8px;z-index:3;background:var(--brand);color:var(--paper);border:2px solid var(--line);border-radius:6px;font-size:10px;font-weight:900;padding:2px 7px;box-shadow:2px 2px 0 var(--line);white-space:nowrap;max-width:78%;overflow:hidden;text-overflow:ellipsis}
 .atlas-modal .mimg .ftag{font-size:12px;right:12px;top:12px}
@@ -557,6 +676,49 @@ footer{text-align:center;color:var(--ink2);font-weight:700;font-size:12px;paddin
 .atlas-modal .minfo dd{margin:4px 0 0;font-size:13px;color:var(--ink2);font-weight:600;line-height:1.6}
 .atlas-modal .msrc{font-size:11px;color:var(--muted);margin-top:16px;border-top:3px dashed var(--brand-l);padding-top:12px;line-height:1.7}
 .atlas-modal .mactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* ---------- AI识图（第4板块）：消息列表 + 图片上传预览 + 输入区 ---------- */
+.ai-head{margin-bottom:14px}
+.ai-head h2{margin:0;font-size:22px;font-weight:900;-webkit-text-stroke:.4px var(--line)}
+.ai-head p{margin:6px 0 0;color:var(--ink2);font-weight:600;font-size:14px;max-width:900px;line-height:1.65}
+.ai-badge{display:inline-block;font-size:11px;font-weight:900;color:var(--ink);background:var(--yellow);border:3px solid var(--line);border-radius:8px;padding:2px 9px;box-shadow:var(--sh-sm);vertical-align:middle;margin-left:8px}
+.ai-chat{background:var(--paper);border:3px solid var(--line);border-radius:16px;box-shadow:var(--sh);display:flex;flex-direction:column;height:min(66vh,620px);min-height:420px;overflow:hidden}
+.ai-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:var(--paper-2)}
+.ai-msg{display:flex;gap:10px;align-items:flex-start;max-width:88%}
+.ai-msg.user{align-self:flex-end;flex-direction:row-reverse}
+.ai-msg .ai-ava{width:30px;height:30px;flex:none;border:3px solid var(--line);border-radius:9px;background:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:var(--sh-sm)}
+.ai-msg.user .ai-ava{background:var(--green-bg)}
+.ai-bubble{background:var(--paper);border:3px solid var(--line);border-radius:12px;box-shadow:var(--sh-sm);padding:10px 13px;font-size:14px;font-weight:600;line-height:1.75;overflow-wrap:anywhere;min-width:0}
+.ai-msg.user .ai-bubble{background:var(--brand-l)}
+.ai-bubble .ai-imgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ai-bubble img.ai-msg-img{display:block;max-width:210px;max-height:150px;width:auto;height:auto;border:2px solid var(--line);border-radius:8px;background:var(--paper)}
+.ai-compose{border-top:3px solid var(--line);background:var(--paper);padding:12px 14px}
+.ai-previews{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ai-previews:empty{display:none}
+.ai-thumb{position:relative;width:70px;height:70px;border:3px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper-2);box-shadow:var(--sh-sm)}
+.ai-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ai-thumb button{position:absolute;right:-2px;top:-2px;width:19px;height:19px;line-height:1;border:2px solid var(--line);border-radius:6px;background:var(--red-bg);color:var(--red);font-weight:900;font-size:12px;cursor:pointer;padding:0}
+#ai-input{width:100%;resize:vertical;min-height:56px;max-height:160px;padding:10px 12px;border:3px solid var(--line);border-radius:11px;box-shadow:var(--sh-sm);background:var(--paper);font-size:14px;font-weight:600;outline:none}
+#ai-input:focus{border-color:var(--brand-d);box-shadow:3px 3px 0 var(--brand-d)}
+#ai-input::placeholder{color:var(--muted)}
+.ai-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.ai-upload{display:inline-flex;align-items:center;gap:4px;padding:8px 13px;border:3px solid var(--line);border-radius:11px;box-shadow:var(--sh-sm);background:var(--paper-2);cursor:pointer;font-weight:900;font-size:13px}
+.ai-upload:hover{background:var(--brand-l)}
+.ai-upload input{display:none}
+.ai-tools .btn{margin-left:auto}
+.ai-note{margin-top:16px}
+.ai-note summary{cursor:pointer;font-weight:900;color:var(--brand-d)}
+.ai-res-line{margin:0 0 7px}
+.ai-obs-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.75}
+.ai-obs-line>b{flex:1;min-width:200px;font-weight:600}
+.ai-obs-btn{padding:3px 9px!important;font-size:11.5px!important;white-space:nowrap}
+.ai-obs-btn:disabled{opacity:.5;cursor:not-allowed}
+.ai-res-jump{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ai-res-jump button{font-size:12px;padding:5px 10px}
+.ai-res-disc{border-top:3px dashed var(--brand-l);padding-top:8px;margin-top:10px;color:var(--red);font-weight:800;font-size:12px}
+.ai-loading{color:var(--muted);font-weight:800}
+.ai-cands{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink2);font-weight:600}
+.ai-cands li{margin:2px 0}
 
 /* ============================================================
    排版微调（基于 1.2.2新，仅覆盖字号/对齐，DOM 与脚本零改动）
@@ -617,6 +779,8 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 #view-ident .id-helpbtn:hover{background:var(--yellow);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--line)}
 #view-ident .id-helpbtn:active{transform:translate(2px,2px);box-shadow:none}
 #view-ident .id-helpbtn .q{display:inline-grid;place-items:center;width:13px;height:13px;border:2px solid currentColor;border-radius:50%;font-size:9px;line-height:1}
+/* 1.4.7：查图锁定态仍可点击（点击后由 open() 拦截并提示登录），因此保持手型指针 */
+#view-ident .id-helpbtn.perm-locked{cursor:pointer;opacity:.72;filter:grayscale(.5)}
 #id-state-modal .mbox{width:min(920px,100%)}
 #id-state-modal .mimg{background:var(--paper-2);flex-direction:column;align-items:center;justify-content:flex-start;gap:8px}
 #id-state-modal .mimg .sche{width:100%;display:flex;align-items:center;justify-content:center}
@@ -631,6 +795,72 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 #id-state-modal .mthumb.active{border-color:var(--brand-d);box-shadow:3px 3px 0 var(--brand-d)}
 #id-state-modal .mthumb:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--line)}
 #id-state-modal .mtip{font-size:12px;color:var(--muted);font-weight:700;margin-top:12px;border-top:3px dashed var(--brand-l);padding-top:10px;line-height:1.6}
+#view-ident .ident-subtabs{margin-bottom:18px}
+/* 常见服装纤维速查：列出常见服装类型，点击查看该类服装一般由什么纤维组成 */
+#view-ident .fref-head{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px 20px;margin-bottom:16px}
+#view-ident .fref-head h2{margin:0;font-size:20px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap;-webkit-text-stroke:.4px var(--line)}
+#view-ident .fref-head p{margin:7px 0 0;color:var(--ink2);font-size:13.5px;font-weight:600;line-height:1.7}
+#view-ident .fref-badge{display:inline-block;font-size:11px;font-weight:900;color:var(--ink);background:var(--green-bg);border:2px solid var(--line);border-radius:7px;padding:2px 9px;box-shadow:2px 2px 0 var(--line)}
+#view-ident .fref-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#view-ident .fref-toolbar input{flex:1 1 320px;min-width:220px;padding:11px 13px;border:3px solid var(--line);border-radius:10px;box-shadow:var(--sh-sm);background:var(--paper);font-size:13px;font-weight:600;outline:none}
+#view-ident .fref-toolbar input:focus{border-color:var(--brand-d);box-shadow:3px 3px 0 var(--brand-d)}
+#view-ident .fref-toolbar input::placeholder{color:var(--muted)}
+#view-ident .fref-cats{display:flex;gap:8px;flex-wrap:wrap}
+#view-ident .fref-cat{padding:7px 13px;border:3px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:var(--sh-sm);cursor:pointer;font-weight:900;font-size:12.5px;color:var(--ink2)}
+#view-ident .fref-cat:hover{background:var(--brand-l);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--line)}
+#view-ident .fref-cat.active{background:var(--brand);color:var(--paper);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+#view-ident .fref-count{font-size:12.5px;font-weight:800;color:var(--ink2);margin-left:auto}
+#view-ident .fref-count b{color:var(--brand-d);font-size:16px;font-weight:900}
+#view-ident .fref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:14px}
+#view-ident .fref-card{background:var(--paper);border:3px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 15px 13px;cursor:pointer;transition:transform .08s,box-shadow .08s}
+#view-ident .fref-card:hover{border-color:var(--brand-d);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--brand-d)}
+#view-ident .fref-card .gc-top{display:flex;align-items:center;gap:9px;border-bottom:3px dashed var(--brand-l);padding-bottom:9px;margin-bottom:9px}
+#view-ident .fref-card .gc-ico{flex:none;width:32px;height:32px;border:3px solid var(--line);border-radius:9px;background:var(--yellow);box-shadow:2px 2px 0 var(--line);display:grid;place-items:center}
+#view-ident .fref-card .gc-ico .ico{margin:0;width:18px;height:18px;color:var(--ink)}
+#view-ident .fref-card h4{margin:0;font-size:15.5px;font-weight:900;color:var(--ink);-webkit-text-stroke:.3px var(--line)}
+#view-ident .fref-card .gc-sub{font-size:10.5px;color:var(--muted);font-weight:800;margin-top:1px}
+#view-ident .fref-card .gc-main{font-size:12px;color:var(--ink2);font-weight:700;line-height:1.55;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#view-ident .fref-card .gc-main b{color:var(--brand-d);font-weight:900}
+#view-ident .fref-card .gc-go{margin-top:10px;font-size:11px;font-weight:900;color:var(--brand-d);border-top:2px dashed var(--brand-l);padding-top:7px}
+#view-ident .fref-note{margin-top:18px;background:var(--paper-2);border:3px dashed var(--brand-l);border-radius:12px;padding:13px 16px;font-size:12px;color:var(--ink2);font-weight:600;line-height:1.75}
+#view-ident .fref-note b{color:var(--ink)}
+#view-ident .fref-none{grid-column:1/-1;background:var(--paper);border:3px dashed var(--brand-l);border-radius:14px;padding:30px;text-align:center;color:var(--ink2);font-weight:800}
+@media(max-width:560px){
+  #view-ident .fref-grid{grid-template-columns:1fr}
+  #view-ident .fref-cat{flex:1;text-align:center}
+}
+/* ---------- 混合纤维：纤维大类下拉筛选（与快速查询一致，独立状态） ---------- */
+#sub-blend .blend-filters{padding:14px 18px;margin-bottom:18px}
+#sub-blend .blend-filters .filter-row{margin-bottom:0}
+#sub-blend .blend-filters .selwrap{max-width:520px}
+/* 服装 → 纤维组成详情弹窗 */
+#fref-modal{position:fixed;inset:0;z-index:9997;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(74,50,33,.55)}
+#fref-modal.on{display:flex}
+#fref-modal .frm-card{width:min(700px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--paper);border:4px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-lg);overflow:hidden}
+#fref-modal .frm-hd{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--brand);border-bottom:4px solid var(--line);flex:none}
+#fref-modal .frm-hd h3{margin:0;font-size:17px;font-weight:900;color:var(--paper);-webkit-text-stroke:.6px var(--line)}
+#fref-modal .frm-x{margin-left:auto;background:var(--paper);border:3px solid var(--line);border-radius:9px;box-shadow:var(--sh-sm);width:30px;height:30px;cursor:pointer;font-weight:900;font-size:16px;line-height:1;color:var(--ink)}
+#fref-modal .frm-x:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+#fref-modal .frm-bd{padding:18px 20px;overflow-y:auto}
+#fref-modal .frm-bd h4{font-size:13.5px;font-weight:900;color:var(--brand-d);margin:16px 0 8px;border-bottom:3px dashed var(--brand-l);padding-bottom:6px}
+#fref-modal .frm-bd h4:first-child{margin-top:0}
+#fref-modal .frm-fiber{display:grid;grid-template-columns:150px 92px 1fr;gap:8px;align-items:start;padding:8px 0;border-bottom:2px dashed var(--brand-l);font-size:12.5px}
+#fref-modal .frm-fiber:last-child{border-bottom:0}
+#fref-modal .frm-fiber .fn{font-weight:900;color:var(--ink)}
+/* 服装成分里的纤维名：可点击查看纤维介绍（与已知成分同一详情） */
+#fref-modal .frm-fiber .fn .fiber-link{display:inline-block;background:var(--brand-l);border:2px solid var(--line);border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--line);margin:1px 3px 1px 0;line-height:1.5}
+#fref-modal .frm-fiber .fn .fiber-link:hover{background:var(--yellow);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--line)}
+#fref-modal .frm-fiber .fn .fiber-link:active{transform:translate(2px,2px);box-shadow:none}
+#fref-modal .frm-fiber .fn .fl-sep{color:var(--muted);font-weight:900;margin:0 2px}
+#fref-modal .frm-fiber .fr{font-weight:900;color:var(--brand-d);font-family:ui-monospace,Consolas,monospace}
+#fref-modal .frm-fiber .fd{font-weight:600;color:var(--ink2);line-height:1.55}
+#fref-modal .frm-label{background:var(--paper-2);border:3px solid var(--line);border-radius:9px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.7}
+#fref-modal .frm-text{font-size:13px;color:var(--ink2);font-weight:600;line-height:1.75}
+#fref-modal .frm-tip{background:var(--amber-bg);border:3px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--amber);box-shadow:var(--sh-sm)}
+#fref-modal .frm-foot{margin-top:18px;padding-top:12px;border-top:3px dashed var(--brand-l);font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.7}
+@media(max-width:600px){
+  #fref-modal .frm-fiber{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body>
@@ -652,6 +882,22 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
   </symbol>
   <symbol id="i-help" viewBox="0 0 16 16">
     <path fill="currentColor" d="M5 2h6v1H5zM4 3h1v2H4zM11 3h1v2h-1zM10 5h2v2h-2zM8 7h3v2H8zM7 9h2v2H7zM7 12h2v2H7z"/>
+  </symbol>
+  <!-- 1.4.7：设置图标——像素风空心描边方齿轮 -->
+  <symbol id="i-gear" viewBox="0 0 32 32">
+    <path d="M12 2H20V6H24V10H30V14H26V18H30V22H24V26H20V30H12V26H8V22H2V18H6V14H2V10H8V6H12Z" fill="var(--paper)" stroke="var(--line)" stroke-width="3" stroke-linejoin="miter"/>
+    <rect x="12" y="12" width="8" height="8" fill="none" stroke="var(--line)" stroke-width="3"/>
+  </symbol>
+  <!-- 1.4.7：登录图标——橙色圆角方块 + 米白像素小人半身像 -->
+  <symbol id="i-user" viewBox="0 0 32 32">
+    <rect x="7" y="8" width="24" height="24" rx="5" fill="var(--line)" opacity=".22"/>
+    <rect x="3" y="3" width="26" height="26" rx="5" fill="var(--brand)" stroke="var(--line)" stroke-width="3"/>
+    <circle cx="16" cy="12" r="5" fill="var(--paper)"/>
+    <path d="M7 26V24C7 19 11 16 16 16S25 19 25 24V26Z" fill="var(--paper)"/>
+  </symbol>
+  <!-- AI识图：像素风相机 / 图片扫描图标（线条风格与其余图标一致） -->
+  <symbol id="i-scan" viewBox="0 0 16 16">
+    <path fill="currentColor" d="M5 2h6v1H5zM4 3h2v1H4zM10 3h2v1h-2zM3 4h10v1H3zM2 5h1v8H2zM13 5h1v8h-1zM3 13h10v1H3zM6 6h4v1H6zM5 7h1v3H5zM10 7h1v3h-1zM6 10h4v1H6z"/>
   </symbol>
   <symbol id="i-bulb" viewBox="0 0 16 16">
     <path fill="currentColor" d="M6 1h4v1H6zM5 2h6v1H5zM4 3h8v1H4zM3 4h10v4H3zM4 8h8v1H4zM5 9h6v1H5zM6 10h4v1H6zM6 12h4v1H6zM5 13h6v1H5zM6 14h4v1H6z"/>
@@ -677,7 +923,21 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
       <p>成分 · 检测方法 · 标准号 一一对应，点选即查</p>
     </div>
     <div class="spacer"></div>
-    <div class="stat" id="stats"></div>
+    <!-- 1.4.7：原统计卡片已移除，右侧改为「使用说明 / 设置 / 登录」三个图标按钮 -->
+    <div class="hd-actions">
+      <button type="button" class="hd-btn" id="hd-help" aria-label="使用说明"><svg class="ico-lg"><use href="#i-help"/></svg><span class="hd-tip">使用说明</span></button>
+      <button type="button" class="hd-btn" id="hd-settings" aria-label="设置"><svg class="ico-lg"><use href="#i-gear"/></svg><span class="hd-tip">设置</span></button>
+      <div class="hd-user-wrap">
+        <button type="button" class="hd-btn" id="hd-user" aria-label="登录" aria-haspopup="true" aria-expanded="false">
+          <svg class="ico-lg hd-user-ico"><use href="#i-user"/></svg><span class="hd-letter" id="hd-letter"></span>
+          <span class="hd-tip" id="hd-user-tip">登录</span>
+        </button>
+        <div class="hd-menu" id="hd-user-menu">
+          <div class="hd-menu-name" id="hd-menu-name"></div>
+          <button type="button" id="hd-logout">退出登录</button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -686,7 +946,7 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
     <button data-view="known" class="active"><svg class="ico"><use href="#i-search"/></svg>已知成分</button>
     <button data-view="ident"><svg class="ico"><use href="#i-ident"/></svg>未知成分</button>
     <button data-view="atlas"><svg class="ico"><use href="#i-fiber"/></svg>常见纤维图片速查</button>
-    <button data-view="about"><svg class="ico"><use href="#i-help"/></svg>使用说明</button>
+    <button data-view="about"><svg class="ico"><use href="#i-scan"/></svg>AI识图</button>
   </div>
 </nav>
 
@@ -768,7 +1028,10 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 
     <!-- ---------- 子功能二：混合纤维 ---------- -->
     <div class="subview" id="sub-blend">
-      <div class="cats" id="blend-cats"></div>
+      <div class="selwrap cats-drop" id="sw-blend-cats">
+        <button type="button" class="selbtn" id="sb-blend-cats" aria-expanded="false" aria-controls="blend-cats"><span class="sel-text">纤维大类：全部</span><span class="caret">▼</span></button>
+        <div class="selpanel"><div class="cats" id="blend-cats"></div></div>
+      </div>
       <div class="browse" id="browse-blend">
         <div class="pane">
           <div class="result-head"><span>共 <b id="blend-hit-count">0</b> 种纤维</span><span>拖动卡片到右侧窗口 →</span></div>
@@ -801,10 +1064,16 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 
   <!-- ========== 未知成分快速检索 ========== -->
   <section id="view-ident" class="view">
+    <div class="subtabs ident-subtabs" id="ident-subtabs">
+      <button class="subtab active" data-isub="wizard"><svg class="ico"><use href="#i-ident"/></svg>未知成分鉴别</button>
+      <button class="subtab" data-isub="ref"><svg class="ico"><use href="#i-fiber"/></svg>常见服装纤维速查</button>
+    </div>
+    <div class="subview active" id="ident-sub-wizard">
     <div class="id-wrap">
       <div class="id-head">
         <h2>未知成分快速鉴别助手 <span class="id-badge">初筛 · 非最终判定</span></h2>
         <p>面向后续纤维测试的前处理分诊：单纤维与混纺走同一入口，按证据分流。所有结论供送检参考。</p>
+        <span class="free-badge" id="idchart-free-badge"></span>
       </div>
 
       <div class="id-layout">
@@ -934,53 +1203,91 @@ textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
 
       <div class="id-foot">初筛结论存在涂层、阻燃整理、染色和混合纤维低含量组分的干扰风险，请以实验室检测结果为准。</div>
     </div>
+    </div><!-- /ident-sub-wizard -->
+    <!-- 子板块二：常见服装纤维速查（列出服装类型 → 点击查看该类服装的常见纤维组成） -->
+    <div class="subview" id="ident-sub-ref">
+      <div class="fref-head">
+        <h2>常见服装纤维速查 <span class="fref-badge">服装 → 纤维组成</span></h2>
+        <p>从服装名称出发反查成分：下面列出日常最常见的服装类型，<b>点击任意一种</b>，即可看到这类服装一般由哪些纤维组成、常见混纺比例、为什么这样搭配以及吊牌示例。按穿着场景分为<b>日常休闲 / 正装外套 / 功能贴身</b>三类，可搜索并按类别筛选。</p>
+      </div>
+      <div class="fref-toolbar">
+        <input id="fref-q" type="text" autocomplete="off" placeholder="搜索服装名称，例如：T恤、牛仔裤、西装、泳衣、袜子…">
+        <div class="fref-cats" id="fref-cats"></div>
+        <span class="fref-count">共 <b id="fref-hit">0</b> 类服装</span>
+      </div>
+      <div class="fref-grid" id="fref-grid"></div>
+      <div class="fref-note">
+        <b>使用提醒：</b>① 以下是市面常见做法的归纳，同一类服装因款式、价位不同用料差异很大，<b>具体成分以所购衣物吊牌为准</b>（成分按含量降序排列）；② 吊牌中的「聚酯纤维＝涤纶」「聚酰胺纤维＝锦纶」「弹性纤维＝氨纶」只是学名与俗称之别；③「冰丝」「牛奶丝」等商品名不等于纤维大类，仍要看成分表；④ 想反过来按纤维查特性，可回到「已知成分」或使用顶部「常见纤维图片速查」。
+        <br><b>资料来源：</b>百度百科「服装面料」、服装材质分类解析与混纺面料特性资料、昆山服装定制面料成分解读、外套面料（风衣/大衣/夹克）混纺解析、「看懂衣服吊牌」科普、女性随身面料指南等公开资料整理（检索于 2026-12）。
+      </div>
+    </div>
+  </section>
   </section>
 
-  <!-- ========== 使用说明 ========== -->
+  <!-- ========== 常见纤维图片速查 ========== -->
   <section id="view-atlas" class="view">
     <div class="atlas-head">
       <div>
-        <h2>常见纤维图片速查 <span class="atlas-badge">形态对照 · 显微图谱</span></h2>
-        <p>与「已知成分」逐一对应：优先展示网络公开显微图谱，点击卡片查看大图与形态要点；暂无公开图谱者，依据知识库中的纵向与横截面形态文字，精细绘制该纤维的形态示意图。显微图片联网加载，离线时自动显示示意图，不影响站内其他功能。</p>
+        <h2>常见纤维图片速查 <span class="atlas-badge">形态对照 · 示意图谱</span></h2>
+        <p>与「已知成分」逐一对应：本站统一采用依据知识库形态文字精细绘制的形态示意图，本地与网页显示一致。点击卡片可查看大图与形态要点。</p>
+        <span class="free-badge" id="atlas-free-badge"></span>
       </div>
       <div class="atlas-count" id="atlas-count"></div>
     </div>
     <div class="atlas-toolbar">
       <input id="atlas-q" type="text" autocomplete="off" placeholder="搜索纤维名 / 英文名 / 俗称，例如：棉、涤纶、cashmere…">
-      <div class="cats" id="atlas-cats"></div>
+      <div class="selwrap cats-drop" id="sw-atlas-cats">
+        <button type="button" class="selbtn" id="sb-atlas-cats" aria-expanded="false" aria-controls="atlas-cats"><span class="sel-text">纤维大类：全部</span><span class="caret">▼</span></button>
+        <div class="selpanel"><div class="cats" id="atlas-cats"></div></div>
+      </div>
     </div>
     <div class="atlas-grid" id="atlas-grid"></div>
   </section>
 
+  <!-- ========== AI识图（原「使用说明」，data-view="about" 路由保持不变） ========== -->
   <section id="view-about" class="view">
-    <div class="panel">
-      <h2>怎么用</h2>
-      <ul>
-        <li><b>已知成分</b>：点顶部「已知成分」进入，下含三个子功能——<b>快速查询</b>（按名称 / 英文名 / 俗称 / 成分检索）、<b>混合纤维</b>（成分配比 + 可检测方法对照）与<b>我的收藏</b>（⭐ 收藏夹）。</li>
-        <li><b>直接搜</b>：在「快速查询」输入纤维名、英文名、俗称或成分关键词，例如 <code>涤纶</code>、<code>PET</code>、<code>天丝</code>、<code>芳纶</code>，结果实时筛出。</li>
-        <li><b>结构化筛选</b>：筛选区可按<b>纤维大类</b>、<b>检测方法</b>两个维度组合筛选，与搜索框、分类标签取交集联动，实时显示命中数，「清空筛选」一键复位。展开的选项<b>每行一项、纵向排列</b>，可上下滑动浏览。</li>
-        <li><b>两种视图</b>：结果可在<b>卡片</b>与<b>对照表</b>间切换；对照表为一行一条（纤维名称 / 英文名 / 类别 / 成分 / 检测方法 / 标准号 / 关键要点），便于直接抄录核对。</li>
-        <li><b>看对照</b>：点任意卡片，右侧显示<b>成分</b>、<b>快速检测</b>和<b>「具体检测 ↔ 标准号」对照表</b>，一行一条，点标准号可直接打开该标准的预览 / 详情页。</li>
-        <li><b>⭐ 收藏</b>：每张纤维卡片右上角都有五角星，点一下由灰色变金黄即<b>收藏</b>，在「已知成分 → 我的收藏」里集中查看、取消收藏或一键查看详情；收藏存在本机浏览器，刷新不丢失。</li>
-        <li><b>未知成分</b>：面对未知样品，进入「未知成分」向导，按燃烧、镜检、溶解等证据分流初判（<b>初筛 · 非最终判定</b>），可一键载入纯棉、涤棉混纺两个示例。</li>
-        <li><b>混合纤维</b>：在「已知成分 → 混合纤维」把纤维拖入配比窗口并填写占比，<b>各成分占比合计必须等于 100%</b> 才可生成；结果给出<b>「成分配比」</b>表与<b>「可检测方法 / 标准号对照」</b>表（附定量提示），不做性能推算。</li>
-        <li><b>查不到？</b>：搜索无结果时点「用 AI 查询」，点击即可用 AI 检索该纤维并生成结构化条目，确认后存入「我的收藏」，下次即可直接查到。</li>
-      </ul>
-      <h3>数据说明</h3>
+    <div class="ai-head">
+      <div>
+        <h2>AI识图 <span class="ai-badge">现象比对 · 不作纤维判定</span></h2>
+        <p>上传实验现象照片（或输入文字描述），助手只客观描述可观察现象，并与本站「未知成分」参考图库比对，给出最相近的一张及匹配依据、跳转入口与不确定性说明。<b>不判断纤维种类，相似不等于鉴定，以实验室检测为准。</b></p>
+        <span class="free-badge" id="ai-free-badge"></span>
+      </div>
+    </div>
+    <div class="ai-chat">
+      <div class="ai-msgs" id="ai-msgs">
+        <div class="ai-msg"><div class="ai-ava">纤</div><div class="ai-bubble">你好！上传实验现象照片，或直接描述你看到的特征。我只做三件事：客观描述可观察现象 → 与本站参考图比对选出最相近的一张 → 说明匹配依据、跳转入口和不确定性。不会替你判定纤维种类，相似不等于鉴定，请以实验室检测为准。</div></div>
+      </div>
+      <div class="ai-compose">
+        <div class="ai-previews" id="ai-previews"></div>
+        <textarea id="ai-input" rows="2" placeholder="客观描述观察到的现象，例如：火焰呈黄色、有黑烟、残渣为黑色硬珠…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <div class="ai-tools">
+          <label class="ai-upload"><svg class="ico"><use href="#i-scan"/></svg>上传图片<input type="file" id="ai-file" accept="image/*" multiple></label>
+          <button class="btn" type="button" id="ai-send">发送</button>
+          <button class="btn ghost" type="button" id="ai-clear">清空会话</button>
+        </div>
+      </div>
+    </div>
+    <details class="panel ai-note">
+      <summary>数据说明与边界</summary>
       <ul>
         <li>内置 <b id="about-fibers">0</b> 种纤维，覆盖天然植物 / 动物纤维、再生纤维、合成纤维、高性能纤维、无机纤维与生物基纤维。</li>
-        <li>所有标准号均来自已核验清单（FZ/T 01057 鉴别系列、GB/T 2910 定量系列、GB/T 29862 标识等）；无专用定量标准者明确标注"按 GB/T 2910.1 通则选择方法"。</li>
-        <li>每个标准号均可点击直达官方预览页：国家标准走<b>国家标准全文公开系统</b>（可在线预览全文），行业标准走<b>全国标准信息公共服务平台</b>，ISO 标准走 <b>ISO 官网</b>详情页与 OBP 在线预览。</li>
-        <li>状态标记：<span class="st cur">现行</span><span class="st soon">即将替代</span><span class="st new">未实施</span>，未实施标准不可作为当前判定依据。</li>
+        <li>比对依据：①「常见纤维图片速查」的纤维形态示意图（依据知识库纵向 / 横截面形态文字绘制）与纤维特征标签；②「未知成分」中 8 组程序化绘制的实验现象参考图及文字描述。</li>
+        <li>识图由支持视觉的大模型直接读取图片，本地提取的图片特征仅作辅助参考。助手只描述可观察现象并与实验现象参考图比对，不判定纤维种类，相似不等于鉴定，结果仅供初筛。</li>
+        <li>不转载标准全文，只提供标准号、适用范围与官方预览入口；具体试验步骤与试剂配制请查标准原文。AI 检索与识图结果建议核对来源后再作为正式依据。</li>
+        <li><b>边界：</b>初筛存在涂层、阻燃整理、染色与混纺低含量组分等干扰风险，请以实验室检测结果为准。</li>
       </ul>
-      <h3>边界</h3>
-      <ul><li>不转载标准全文，只提供标准号、适用范围与官方预览入口；具体试验步骤与试剂配制请查标准原文。</li><li>AI 检索结果建议核对来源后再作为正式依据。</li></ul>
-    </div>
+    </details>
   </section>
 </main>
 
 <div class="atlas-modal" id="atlas-modal"><div class="mbox" id="atlas-mbox"></div></div>
 <div class="atlas-modal" id="id-state-modal"><div class="mbox" id="id-state-mbox"></div></div>
+
+<!-- 常见服装纤维速查：服装 → 纤维组成详情弹窗 -->
+<div id="fref-modal"><div class="frm-card">
+  <div class="frm-hd"><h3 id="frm-title"></h3><button class="frm-x" id="frm-x" type="button" aria-label="关闭">✕</button></div>
+  <div class="frm-bd" id="frm-body"></div>
+</div></div>
 
 <footer>纤维速查 · 成分的广度和对应关系优先 · 本地可离线使用</footer>
 
@@ -1051,11 +1358,7 @@ function match(f,q){
 
 /* ---------- 渲染 ---------- */
 function renderStats(){
-  $('stats').innerHTML=
-    '<div><b>'+KB.fibers.length+'</b><span>内置纤维</span></div>'+
-    '<div><b>'+KB.mappings.length+'</b><span>方法标准对照</span></div>'+
-    '<div><b>'+KB.standards.length+'</b><span>核验标准</span></div>'+
-    '<div><b>'+favTotal()+'</b><span>我的收藏</span></div>';
+  /* 1.4.7：右上角四个统计卡片已移除，仅保留被其它功能依赖的文本更新 */
   $('about-fibers').textContent=KB.fibers.length;
   const fc=$('fav-count');
   if(fc) fc.textContent=favTotal()?('('+favTotal()+')'):'';
@@ -1258,7 +1561,7 @@ function bindFavBtns(scope){
   });
 }
 /* ---------- 纤维成分卡：分页浏览（替代下拉滚动，其他功能不变） ---------- */
-const CARD_PAGE_SIZE=12;   // 每页展示的纤维成分卡数量
+let CARD_PAGE_SIZE=12;     // 每页展示的纤维成分卡数量（1.4.7：可由设置面板调整并持久化）
 let browsePage=1;          // 快速查询当前页
 let blendPage=1;           // 混合纤维当前页
 /* 通用分页条：total=结果总数，page=当前页，pages=总页数，onChange=翻页回调 */
@@ -1301,7 +1604,7 @@ function renderGrid(resetPage){
       '<button type="button" class="fav-btn'+(isFav(f.fiber_id)?' on':'')+'" data-fav="'+esc(f.fiber_id)+'" title="'+(isFav(f.fiber_id)?'取消收藏':'加入收藏')+'" aria-label="'+(isFav(f.fiber_id)?'取消收藏':'加入收藏')+'">'+
       '<svg class="star" viewBox="0 0 16 16"><use href="#i-fav"/></svg></button>'+
       '<h3>'+esc(f.name_cn)+'</h3><div class="en">'+esc(f.name_en||'')+'</div>'+
-      '<div class="fmeta"><span class="tail '+(isAI?'ai':'builtin')+'">'+(isAI?'AI收录':'内置')+'</span>'+
+      '<div class="fmeta">'+(isAI?'<span class="tail ai">AI收录</span>':'')+
       '<span class="cat">'+esc(f.category||'')+'</span></div></div>';
   }).join('');
   $('grid').querySelectorAll('.fcard').forEach(c=>c.onclick=()=>{selected=c.dataset.id;renderGrid();renderDetail(selected)});
@@ -1322,7 +1625,7 @@ function renderGrid(resetPage){
     $('no-result').innerHTML='<div class="empty"><h3>'+head+'</h3>'+
       '<p>'+tip+'</p>'+
       (q?'<div class="ai-cta"><p>知识库暂无此纤维，可直接用 AI 检索并收录。</p>'+
-        '<button id="ai-fetch">用 AI 查询「'+esc(q)+'」</button></div>':'')+'</div>';
+        '<button id="ai-fetch"'+(window.__trialLeft&&Number(window.__trialLeft('ai'))<=0?' class="perm-locked" title="AI 查询免费次数已用完，请登录后继续使用"':'')+'>用 AI 查询「'+esc(q)+'」</button></div>':'')+'</div>';
     if(q&&$('ai-fetch'))$('ai-fetch').onclick=()=>aiFetch(q);
   }else{
     $('no-result').style.display='none';
@@ -1442,7 +1745,7 @@ function openFiberModal(id){
 
 /* ---------- AI 检索（DeepSeek 内置直连，无需任何 Key 输入） ---------- */
 const DEEPSEEK_BASE='https://api.deepseek.com/v1';
-const DEEPSEEK_MODEL='deepseek-chat';
+const DEEPSEEK_MODEL='deepseek-flash';
 /* 内置 API Key：开箱即用，无需用户填写。注意：Key 会随 HTML 明文暴露，仅限本机或受控范围使用。 */
 const DEEPSEEK_API_KEY='sk-29f5068bf1f242c28580f83567fb104d';
 /* 通用提示：动态创建浮层提示条并追加到 body，定时自动移除（不依赖任何固定 DOM 节点） */
@@ -1456,7 +1759,12 @@ function showMsg(kind,html){
   clearTimeout(m._timer);
   m._timer=setTimeout(()=>{if(m&&m.parentNode)m.parentNode.removeChild(m)},4600);
 }
-async function callLLM(msgs){
+async function callLLM(msgs,kind){
+  const k=kind||'ai';
+  if(window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,k)){
+    if(window.__freeTrialDenied)window.__freeTrialDenied(k);
+    const e=new Error('AI 免费体验次数已用完');e.freeTrial=true;throw e;
+  }
   const url=DEEPSEEK_BASE+'/chat/completions';
   const payload={model:DEEPSEEK_MODEL,messages:msgs,temperature:0.2,stream:false};
   const headers={'Content-Type':'application/json','Authorization':'Bearer '+DEEPSEEK_API_KEY};
@@ -1465,7 +1773,9 @@ async function callLLM(msgs){
   clearTimeout(timer);
   if(!resp.ok) throw new Error('HTTP '+resp.status+'：'+(await resp.text()).slice(0,200));
   const j=await resp.json();const ch=j.choices&&j.choices[0];
-  return (ch?(ch.message||ch.delta||{}).content||'':(j.content||''))||'';
+  let c=(ch?(ch.message||ch.delta||{}).content||'':(j.content||''));
+  if(Array.isArray(c))c=c.map(function(x){return (x&&x.text)||''}).join('');
+  return c||'';
 }
 function stdWhitelist(){return KB.standards.map(s=>s.standard_no).join('、')}
 function systemPrompt(){
@@ -1517,7 +1827,7 @@ function blendAiUserPrompt(){
 function aiFetch(q){
   const btn=$('ai-fetch');if(!btn)return;
   btn.disabled=true;btn.innerHTML='<span class="spin"></span>AI 查询中…';
-  callLLM([{role:'system',content:systemPrompt()},{role:'user',content:'请检索纤维：'+q}])
+  callLLM([{role:'system',content:systemPrompt()},{role:'user',content:'请检索纤维：'+q}],'ai')
     .then(txt=>{
       let obj;
       try{
@@ -1529,7 +1839,7 @@ function aiFetch(q){
       btn.disabled=false;btn.textContent='用 AI 查询';
       showPreview(obj,q);
     })
-    .catch(e=>{btn.disabled=false;btn.textContent='用 AI 查询';showMsg('err',esc(String(e.message||e)))});
+    .catch(e=>{btn.disabled=false;btn.textContent='用 AI 查询';if(e&&e.freeTrial)return;showMsg('err',esc(String(e.message||e)))});
 }
 function showPreview(obj,q){
   const wrap=$('no-result');
@@ -1604,7 +1914,7 @@ function renderFav(){
 }
 
 /* ---------- 视图切换 & 事件 ---------- */
-/* 两级层级：顶级 view（已知成分 / 未知成分 / 使用说明）
+/* 两级层级：顶级 view（已知成分 / 未知成分 / 常见纤维图片速查 / AI识图）
    + 已知成分下的二级子功能（快速查询 browse / 混合纤维 blend / 我的收藏 fav） */
 let curSub='browse';
 function switchSub(sub){
@@ -1615,6 +1925,10 @@ function switchSub(sub){
   if(sub==='blend'){renderBlendGrid();renderBlendPanel()}
   if(sub==='browse'){renderGrid()}
   if(sub==='fav'){renderFav()}
+  /* 1.5.1：「我的收藏」按每次进入扣 1 次；用尽后由额度层跳回快速查询 */
+  if(sub==='fav'&&window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,'fav')){
+    if(window.__freeTrialDenied)window.__freeTrialDenied('fav');
+  }
 }
 function switchView(v){
   // browse / blend / fav 是「已知成分」下的子功能，兼容旧调用路径
@@ -1626,10 +1940,299 @@ function switchView(v){
   }
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
+  /* 1.5.1：「未知成分」按每次进入扣 1 次（与板块内查图共用同一每日额度） */
+  if(v==='ident'&&window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,'ident')){
+    if(window.__freeTrialDenied)window.__freeTrialDenied('ident');
+  }
 }
 function renderAll(resetPage){renderStats();renderCats();renderFilterChips();renderGrid(resetPage!==false);renderFav();renderBlendCats();renderBlendGrid();renderBlendPanel()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.querySelectorAll('#known-subtabs .subtab').forEach(b=>b.onclick=()=>switchSub(b.dataset.sub));
+
+/* ---------- 未知成分：两个子板块切换（现有鉴别向导 / 常见服装纤维速查） ---------- */
+function switchIdentSub(sub){
+  document.querySelectorAll('#ident-subtabs .subtab').forEach(b=>b.classList.toggle('active',b.dataset.isub===sub));
+  document.querySelectorAll('#view-ident .subview').forEach(s=>s.classList.toggle('active',s.id==='ident-sub-'+sub));
+  if(sub==='ref') renderFref();
+}
+document.querySelectorAll('#ident-subtabs .subtab').forEach(b=>b.onclick=()=>switchIdentSub(b.dataset.isub));
+
+/* 常见服装纤维速查：服装类型 → 该类服装的常见纤维组成（据公开资料整理 2026-12） */
+const FREF_CATS=[
+  {key:'all',label:'全部'},
+  {key:'daily',label:'日常休闲'},
+  {key:'formal',label:'正装外套'},
+  {key:'func',label:'功能贴身'}
+];
+const FREF_DATA=[
+  /* 日常休闲 */
+  {n:'T恤 / 打底衫',sub:'T-shirt',cat:'daily',main:'以 <b>棉</b> 为主：100% 棉、95 棉+5 氨纶，或棉涤混纺',
+   fibers:[
+     {name:'棉',ratio:'100% / 95%',note:'亲肤吸湿，最经典的 T 恤用料'},
+     {name:'氨纶',ratio:'约 5%',note:'提供微弹，领口和下摆更不易松垮'},
+     {name:'涤纶',ratio:'约 30%',note:'棉涤混纺（如 70/30）抗皱挺括、快干'}
+   ],
+   label:'示例：棉 95% 氨纶 5% ／ 棉 70% 聚酯纤维 30%',
+   why:'贴身穿着以亲肤吸湿为先，棉是主力；加少量氨纶解决纯棉易变形的问题；掺涤纶则更抗皱、易打理，适合通勤。',
+   tip:'贴身优先选含棉量高的；标签按含量降序排列，看前两位就知道主料。'},
+  {n:'衬衫',sub:'Shirt',cat:'daily',main:'<b>精梳棉</b>、棉涤（65/35）、天丝+棉、棉麻',
+   fibers:[
+     {name:'棉',ratio:'高比例 / 100%',note:'吸湿透气、亲肤，高支棉更顺滑'},
+     {name:'涤纶',ratio:'约 35%',note:'棉涤混纺抗皱免烫，工装制服主流'},
+     {name:'莱赛尔 / 麻',ratio:'1:1 或 50%',note:'天丝导湿垂顺；麻带来夏季凉感'}
+   ],
+   label:'示例：棉 65% 聚酯纤维 35% ／ 莱赛尔 50% 棉 50%',
+   why:'衬衫要挺括、抗皱又透气。纯棉舒适但易皱，加涤纶显著提升免烫性；天丝混精梳棉导湿垂顺，适合夏季。',
+   tip:'商务正装看高支棉；免烫通勤看涤棉比例（65/35 最常见）。'},
+  {n:'卫衣',sub:'Hoodie',cat:'daily',main:'外层 <b>棉</b> 或棉涤混纺，抓绒内里多为 <b>涤纶</b>',
+   fibers:[
+     {name:'棉 / 棉涤',ratio:'外层主料',note:'柔软亲肤，保证外层面料手感'},
+     {name:'涤纶',ratio:'抓绒内里',note:'蓬松保暖、轻且快干'},
+     {name:'氨纶',ratio:'少量',note:'增加活动弹性'}
+   ],
+   label:'示例：棉 80% 聚酯纤维 20%',
+   why:'卫衣要柔软保暖，外层用棉或棉涤保证亲肤，内里抓绒用涤纶实现蓬松保暖又轻便。',
+   tip:'内里抓绒几乎都是涤纶；敏感肌选外层面料含棉量高的。'},
+  {n:'牛仔裤',sub:'Jeans',cat:'daily',main:'<b>棉</b> 为主；弹力牛仔常为 95 棉 + 5 氨纶',
+   fibers:[
+     {name:'棉',ratio:'100% / 95%',note:'结构感强、耐磨，牛仔布经典用料'},
+     {name:'氨纶',ratio:'2%–5%',note:'弹力牛仔，保留结构感又有活动量'},
+     {name:'涤纶 / 粘胶',ratio:'少量',note:'部分混纺改善抗皱与垂感'}
+   ],
+   label:'示例：棉 98% 氨纶 2% ／ 棉 100%',
+   why:'牛仔布强调挺括耐穿，棉最合适；加 2%–5% 氨纶就是「弹力牛仔」，既保持版型又方便活动。',
+   tip:'想修身选含氨纶的；追求原色硬挺、养牛选纯棉。'},
+  {n:'休闲裤 / 工装裤',sub:'Casual / Cargo pants',cat:'daily',main:'<b>涤棉</b>（65 涤/35 棉）或锦纶+氨纶',
+   fibers:[
+     {name:'涤纶',ratio:'约 65%',note:'耐磨抗皱、保形，好打理'},
+     {name:'棉',ratio:'约 35%',note:'吸湿舒适，中和化纤闷感'},
+     {name:'锦纶 + 氨纶',ratio:'运动款',note:'耐磨且有弹性，适合活动'}
+   ],
+   label:'示例：聚酯纤维 65% 棉 35%',
+   why:'裤装要耐磨、抗皱、易打理，涤棉是经典组合；需要活动量时加氨纶或改用锦纶混纺。',
+   tip:'通勤选涤棉；户外与运动选锦纶混纺。'},
+  {n:'连衣裙',sub:'Dress',cat:'daily',main:'<b>真丝 / 醋酸 / 莱赛尔</b> 求垂坠；雪纺多为 <b>涤纶</b>',
+   fibers:[
+     {name:'桑蚕丝',ratio:'100%',note:'光泽柔和、垂感出众'},
+     {name:'醋酯 / 莱赛尔',ratio:'主料',note:'垂坠顺滑、仿丝光泽'},
+     {name:'涤纶（雪纺）',ratio:'100%',note:'轻盈飘逸、易打理'}
+   ],
+   label:'示例：桑蚕丝 100% ／ 聚酯纤维 100%（雪纺）',
+   why:'裙装看重垂坠与飘逸感，真丝、醋酸、莱赛尔提供高级垂感；雪纺用涤纶做到轻薄飘逸且好打理。',
+   tip:'真丝/醋酸娇贵需细心护理；雪纺几乎都是涤纶。'},
+  {n:'毛衣 / 针织衫',sub:'Sweater',cat:'daily',main:'<b>羊毛</b>、羊绒，或 <b>腈纶</b> 仿羊毛',
+   fibers:[
+     {name:'羊毛',ratio:'100% / 70%',note:'保暖回弹、吸湿透气'},
+     {name:'腈纶',ratio:'约 30%',note:'降低缩水率、增加蓬松、降低成本'},
+     {name:'羊绒 / 棉',ratio:'高端 / 轻薄款',note:'羊绒更轻软保暖；棉用于薄针织'}
+   ],
+   label:'示例：羊毛 70% 腈纶 30% ／ 腈纶 100%',
+   why:'羊毛保暖透气但贵且易缩水，掺腈纶可改善缩水、增加蓬松并降低成本；纯腈纶则是平价「仿羊毛」。',
+   tip:'低价标「羊毛」多为羊毛+腈纶；纯羊毛/羊绒会明确标明含量。'},
+
+  /* 正装外套 */
+  {n:'西装',sub:'Suit',cat:'formal',main:'<b>羊毛 60%–80%</b> + 涤纶/锦纶，氨纶 ≤5%',
+   fibers:[
+     {name:'羊毛',ratio:'60%–80%',note:'细腻光泽、保暖挺括'},
+     {name:'涤纶 / 锦纶',ratio:'约 20%',note:'增强抗皱与耐磨'},
+     {name:'氨纶',ratio:'≤ 5%',note:'轻微弹性，贴合身形不紧绷'}
+   ],
+   label:'示例：羊毛 70% 聚酯纤维 25% 氨纶 5%',
+   why:'西装要长时间穿着，抗皱挺括很关键。纯羊毛遇湿易软塌，混涤纶提升抗皱，少量氨纶让活动不紧绷。',
+   tip:'同样标 80% 羊毛，纱支数不同手感和价格差很多，别只看羊毛含量。'},
+  {n:'大衣',sub:'Overcoat',cat:'formal',main:'<b>羊毛混纺</b> 为主：50/50 羊毛+涤、70 羊毛+30 粘、85% 羊毛+羊绒',
+   fibers:[
+     {name:'羊毛',ratio:'50%–85%',note:'保暖、垂感自然'},
+     {name:'涤纶 / 粘胶',ratio:'余量',note:'挺括、改善垂感并控制成本'},
+     {name:'羊绒',ratio:'高端款',note:'保暖约为羊毛 2 倍，更柔软'}
+   ],
+   label:'示例：羊毛 70% 粘胶 30% ／ 羊毛 50% 聚酯纤维 50%',
+   why:'大衣要保暖又有廓形，羊毛混纺兼顾保暖与挺括，加入涤纶/粘胶改善垂感和成本。',
+   tip:'冬季优先选羊毛 50% 以上；纯羊毛易扎肤可考虑混羊绒。'},
+  {n:'风衣',sub:'Trench coat',cat:'formal',main:'<b>锦纶</b> 或 <b>涤粘（TR）</b> 混纺',
+   fibers:[
+     {name:'锦纶',ratio:'主料',note:'强度高、耐磨、有防风感，机能风首选'},
+     {name:'涤粘 TR',ratio:'主料',note:'商务风手感、挺括好打理'},
+     {name:'棉',ratio:'部分款',note:'传统棉质风衣'}
+   ],
+   label:'示例：聚酯纤维 65% 粘胶 35%',
+   why:'风衣要轻薄挺括、有一定防风性，锦纶和涤粘都能满足，且比纯棉更好打理。',
+   tip:'机能风选锦纶，商务风选涤粘（TR）。'},
+  {n:'夹克 / 棒球服',sub:'Jacket / Varsity',cat:'formal',main:'轻盈款用 <b>莱赛尔/亚麻</b>，通勤用 <b>涤粘</b>，棒球服用 <b>羊毛/棉混纺</b>',
+   fibers:[
+     {name:'莱赛尔 / 亚麻',ratio:'春夏款',note:'轻盈透气'},
+     {name:'涤粘 TR',ratio:'通勤款',note:'挺括抗皱'},
+     {name:'羊毛 / 棉混纺',ratio:'秋冬款',note:'毛呢棒球服保暖有型；棉斜纹休闲'}
+   ],
+   label:'示例：羊毛 50% 聚酯纤维 50%（毛呢棒球服）',
+   why:'夹克款式多，面料随季节与版型变化：春夏要轻薄，秋冬要保暖有型。',
+   tip:'按季节挑面料：春夏莱赛尔/亚麻，秋冬羊毛混纺。'},
+
+  /* 功能贴身 */
+  {n:'运动速干衣',sub:'Activewear',cat:'func',main:'<b>涤纶</b> 为主；高端常用 <b>锦纶+氨纶</b>（80/20）',
+   fibers:[
+     {name:'涤纶',ratio:'主流',note:'速干、耐磨、成本低，市场占比最高'},
+     {name:'锦纶',ratio:'高端款',note:'排汗管理更好、更轻'},
+     {name:'氨纶',ratio:'约 20%',note:'弹性回弹，活动自如'}
+   ],
+   label:'示例：聚酯纤维 100% ／ 锦纶 80% 氨纶 20%',
+   why:'运动服要快速排汗、轻量耐穿，涤纶性价比最高；锦纶+氨纶弹性回弹更好，正成为高端功能性首选。',
+   tip:'纯涤纶不吸汗但快干；高强度训练选锦氨混纺。'},
+  {n:'羽绒服（面料）',sub:'Down jacket',cat:'func',main:'面料多为 <b>涤纶</b> 或 <b>锦纶</b>，填充物是羽绒',
+   fibers:[
+     {name:'涤纶',ratio:'面料主料',note:'最常见面料，防风耐磨'},
+     {name:'锦纶',ratio:'面料主料',note:'轻薄强韧、耐磨防钻绒'},
+     {name:'羽绒',ratio:'填充物',note:'保暖核心，不是面料纤维'}
+   ],
+   label:'示例：面料 聚酯纤维 100% ／ 填充物 白鸭绒 90%',
+   why:'羽绒服面料要轻薄防风、耐磨防钻绒，涤纶和锦纶都能胜任；保暖主要靠内部羽绒。',
+   tip:'看两个指标：面料是否防钻绒、填充物绒子含量（如 90% 绒）。'},
+  {n:'冲锋衣',sub:'Shell jacket',cat:'func',main:'<b>锦纶 / 涤纶</b> + 防水透气膜',
+   fibers:[
+     {name:'锦纶',ratio:'外层主料',note:'强度高、耐磨'},
+     {name:'涤纶',ratio:'外层主料',note:'抗皱保形'},
+     {name:'功能膜',ratio:'复合层',note:'防风、防水、透气（如 ePTFE）'}
+   ],
+   label:'示例：锦纶 100%（外层）＋ 防水透气膜',
+   why:'户外服装要防风防水又透气，外层用耐磨的锦纶/涤纶，复合功能膜实现防护。',
+   tip:'关注防水等级和透湿量，不能只看外层成分。'},
+  {n:'内衣 / 家居服',sub:'Underwear / Loungewear',cat:'func',main:'<b>纯棉 / 莫代尔 / 真丝</b>；无痕款用 <b>锦纶+氨纶</b>',
+   fibers:[
+     {name:'棉',ratio:'主料',note:'吸湿亲肤，最稳妥的贴身选择'},
+     {name:'莫代尔 / 真丝',ratio:'主料',note:'比棉更滑软，手感更高级'},
+     {name:'锦纶 + 氨纶',ratio:'无痕款',note:'顺滑高弹、贴身无痕'}
+   ],
+   label:'示例：莫代尔 90% 氨纶 10% ／ 锦纶 80% 氨纶 20%',
+   why:'直接接触皮肤，亲肤透气是首要；莫代尔/真丝手感更好；无痕款用锦氨实现顺滑高弹。',
+   tip:'敏感肌优先棉或莫代尔；贴身那层的里料成分最关键。'},
+  {n:'袜子',sub:'Socks',cat:'func',main:'<b>锦纶</b> 为主 + 氨纶 / 棉 / 涤纶',
+   fibers:[
+     {name:'锦纶',ratio:'主料',note:'耐磨之星，强度约为棉的十倍'},
+     {name:'氨纶',ratio:'少量',note:'弹性贴合、不滑落'},
+     {name:'棉 / 涤纶',ratio:'按款式',note:'棉袜吸湿舒适；运动袜用涤纶快干'}
+   ],
+   label:'示例：锦纶 70% 棉 25% 氨纶 5%',
+   why:'袜子要耐磨、有弹性、不滑落，锦纶+氨纶是骨架；加棉提升吸湿舒适。',
+   tip:'运动袜看锦纶含量和毛圈结构；纯棉袜相对更易磨损。'},
+  {n:'泳衣',sub:'Swimwear',cat:'func',main:'<b>锦纶</b> 为主 + <b>氨纶</b>（常见 80/20）',
+   fibers:[
+     {name:'锦纶',ratio:'约 80%',note:'耐水泡、不易烂、强度高'},
+     {name:'氨纶',ratio:'约 20%',note:'高弹贴身、回弹好'}
+   ],
+   label:'示例：锦纶 80% 氨纶 20%',
+   why:'泳衣长期泡水且需紧贴身体，锦纶耐水耐磨、氨纶提供高弹，几乎成为行业标准组合。',
+   tip:'泳衣基本都是锦氨混纺；泳池使用后及时用清水冲洗。'},
+  {n:'围巾',sub:'Scarf',cat:'func',main:'<b>羊毛 / 羊绒</b> 保暖，<b>腈纶</b> 平价，<b>真丝</b> 偏装饰',
+   fibers:[
+     {name:'羊毛',ratio:'主料',note:'保暖透气'},
+     {name:'羊绒',ratio:'高端款',note:'更轻软、保暖更强'},
+     {name:'腈纶 / 真丝',ratio:'平价 / 装饰',note:'腈纶色彩鲜艳仿毛；真丝光泽装饰'}
+   ],
+   label:'示例：羊毛 100% ／ 腈纶 100%',
+   why:'围巾秋冬要保暖柔软，羊毛/羊绒最合适；腈纶是平价替代且色彩鲜艳；真丝偏装饰用途。',
+   tip:'低价「羊毛围巾」多为腈纶；贴脖选细支羊毛或羊绒。'}
+];
+let frefCat='all';
+function renderFrefCats(){
+  if(!$('fref-cats')) return;
+  $('fref-cats').innerHTML=FREF_CATS.map(c=>'<button class="fref-cat'+(frefCat===c.key?' active':'')+'" data-cat="'+c.key+'">'+c.label+'</button>').join('');
+  $('fref-cats').querySelectorAll('.fref-cat').forEach(b=>b.onclick=()=>{frefCat=b.dataset.cat;renderFrefCats();renderFref()});
+}
+function renderFref(){
+  if(!$('fref-grid')) return;
+  const q=($('fref-q').value||'').trim().toLowerCase();
+  const list=FREF_DATA.filter(g=>(frefCat==='all'||g.cat===frefCat)&&(!q||(g.n+g.sub+g.main+g.fibers.map(f=>f.name).join('')).toLowerCase().includes(q)));
+  $('fref-hit').textContent=list.length;
+  $('fref-grid').innerHTML=list.length?list.map(g=>
+    '<div class="fref-card" data-g="'+esc(g.n)+'"><div class="gc-top"><span class="gc-ico"><svg class="ico"><use href="#i-fiber"/></svg></span><div><h4>'+esc(g.n)+'</h4><div class="gc-sub">'+esc(g.sub)+'</div></div></div>'+
+    '<div class="gc-main">常见纤维：'+g.main+'</div>'+
+    '<div class="gc-go">点击查看纤维组成 →</div></div>'
+  ).join(''):'<div class="fref-none">没有匹配的服装，换个关键词试试。</div>';
+  $('fref-grid').querySelectorAll('.fref-card').forEach(c=>c.onclick=()=>openFref(c.dataset.g));
+}
+/* 把服装成分里的纤维名解析到知识库 fiber_id：按别名/俗称最长优先匹配，可一对多 */
+const FREF_FIBER_HINTS={
+  '棉':'F01','纯棉':'F01','棉纤维':'F01',
+  '麻':'F02','亚麻':'F21','苎麻':'F22','黄麻':'F23','大麻':'F24','汉麻':'F24',
+  '羊毛':'F03','绵羊毛':'F03','毛纤维':'F03',
+  '蚕丝':'F04','桑蚕丝':'F04','真丝':'F04','柞蚕丝':'F36',
+  '粘胶':'F05','粘胶纤维':'F05','粘纤':'F05','人造丝':'F05','人棉':'F05',
+  '莱赛尔':'F06','莱赛尔纤维':'F06','天丝':'F06',
+  '莫代尔':'F07','莫代尔纤维':'F07',
+  '铜氨':'F08','醋酯':'F09','醋酯纤维':'F09','醋酸':'F09','二醋酯':'F09',
+  '涤纶':'F11','聚酯纤维':'F11','PET':'F11','的确良':'F11',
+  '锦纶':'F12','聚酰胺':'F12','尼龙':'F12','Nylon':'F12',
+  '腈纶':'F13','人造羊毛':'F13',
+  '氨纶':'F14','弹性纤维':'F14','Spandex':'F14',
+  '丙纶':'F16','羊绒':'F30','山羊绒':'F30','开司米':'F30','竹浆':'F37','竹纤维':'F37','大豆蛋白':'F39','牛奶蛋白':'F40'
+};
+/* 混纺缩写：一段文字对应多种纤维（TR=涤粘；棉涤=棉+涤纶） */
+const FREF_COMPOUND_HINTS=[
+  {kw:'涤粘',ids:['F11','F05']},
+  {kw:'TR',ids:['F11','F05']},
+  {kw:'棉涤',ids:['F01','F11']},
+  {kw:'涤棉',ids:['F11','F01']}
+];
+function frefResolveFiberIds(text){
+  const found=[];
+  let work=text;
+  /* 先处理混纺缩写（一次性带出多种纤维并遮掉该段） */
+  FREF_COMPOUND_HINTS.forEach(c=>{
+    const idx=work.indexOf(c.kw);
+    if(idx>=0){
+      c.ids.forEach(id=>{if(byId(id)&&found.indexOf(id)<0)found.push(id)});
+      work=work.slice(0,idx)+' '.repeat(c.kw.length)+work.slice(idx+c.kw.length);
+    }
+  });
+  const keys=Object.keys(FREF_FIBER_HINTS).sort((a,b)=>b.length-a.length);
+  keys.forEach(k=>{
+    /* 最长别名优先：命中后把该段遮掉，避免「亚麻」又被短的「麻」重复解析 */
+    const idx=work.toLowerCase().indexOf(k.toLowerCase());
+    if(idx>=0){
+      const id=FREF_FIBER_HINTS[k];
+      if(id && byId(id) && found.indexOf(id)<0) found.push(id);
+      work=work.slice(0,idx)+' '.repeat(k.length)+work.slice(idx+k.length);
+    }
+  });
+  return found;
+}
+function frefFiberNamesCell(name){
+  const ids=frefResolveFiberIds(name);
+  if(!ids.length) return esc(name);
+  return ids.map(id=>{
+    const f=byId(id);
+    return '<button type="button" class="fiber-link" data-fid="'+esc(id)+'" title="查看「'+esc(f.name_cn)+'」的纤维介绍">'+esc(f.name_cn)+'</button>';
+  }).join('<span class="fl-sep">+</span>');
+}
+function openFref(name){
+  const g=FREF_DATA.find(x=>x.n===name);
+  if(!g) return;
+  $('frm-title').textContent=g.n+' · 常见纤维组成';
+  $('frm-body').innerHTML=
+    '<h4>这类服装一般由什么纤维组成 <span style="font-size:11px;color:var(--muted);font-weight:700">（点纤维名查看介绍）</span></h4>'+
+    g.fibers.map(f=>'<div class="frm-fiber"><span class="fn">'+frefFiberNamesCell(f.name)+'</span><span class="fr">'+esc(f.ratio)+'</span><span class="fd">'+esc(f.note)+'</span></div>').join('')+
+    '<h4>典型吊牌示例</h4><div class="frm-label">'+esc(g.label)+'</div>'+
+    '<h4>为什么这样搭配</h4><div class="frm-text">'+esc(g.why)+'</div>'+
+    '<h4>选购提示</h4><div class="frm-tip">'+esc(g.tip)+'</div>'+
+    '<div class="frm-foot">说明：以上为市面常见做法的归纳，同一类服装因款式与价位不同用料差异较大，购买时请以所购衣物吊牌成分表为准。点击上方纤维名可查看该纤维的成分、快速检测与标准号对照。</div>';
+  $('frm-body').querySelectorAll('.fiber-link').forEach(b=>{
+    b.onclick=ev=>{ev.stopPropagation();openFiberModal(b.dataset.fid)};
+  });
+  $('fref-modal').classList.add('on');
+}
+function closeFref(){$('fref-modal').classList.remove('on')}
+$('frm-x').onclick=closeFref;
+$('fref-modal').onclick=e=>{if(e.target===$('fref-modal'))closeFref()};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  /* 若纤维详情弹窗正开着，交给它自己关闭，避免一次 Esc 关掉两层 */
+  const fm=document.getElementById('fiber-modal');
+  if(fm && fm.classList.contains('on')) return;
+  if($('fref-modal').classList.contains('on')) closeFref();
+});
+$('fref-q').addEventListener('input',()=>renderFref());
+renderFrefCats();
+renderFref();
 $('browse-mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   browseMode=b.dataset.mode;
   $('browse-mode').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
@@ -1685,6 +2288,8 @@ function renderBlendCats(){
     return '<button class="cat'+(blendCat===c.key?' active':'')+'" data-cat="'+c.key+'">'+c.label+'<span class="n">'+n+'</span></button>';
   }).join('');
   $('blend-cats').querySelectorAll('.cat').forEach(b=>b.onclick=()=>{blendCat=b.dataset.cat;renderBlendCats();renderBlendGrid(true)});
+  const sb=$('sb-blend-cats');
+  if(sb){const t=sb.querySelector('.sel-text');const c=CATS.find(x=>x.key===blendCat)||CATS[0];t.textContent='纤维大类：'+c.label;sb.classList.toggle('has',blendCat!=='all')}
 }
 function renderBlendGrid(resetPage){
   if(resetPage) blendPage=1;
@@ -1702,7 +2307,7 @@ function renderBlendGrid(resetPage){
       '<button type="button" class="fav-btn'+(isFav(f.fiber_id)?' on':'')+'" data-fav="'+esc(f.fiber_id)+'" title="'+(isFav(f.fiber_id)?'取消收藏':'加入收藏')+'" aria-label="'+(isFav(f.fiber_id)?'取消收藏':'加入收藏')+'">'+
       '<svg class="star" viewBox="0 0 16 16"><use href="#i-fav"/></svg></button>'+
       '<h3>'+esc(f.name_cn)+'</h3><div class="en">'+esc(f.name_en||'')+'</div>'+
-      '<div class="fmeta"><span class="tail '+(isAI?'ai':'builtin')+'">'+(isAI?'AI收录':'内置')+'</span>'+
+      '<div class="fmeta">'+(isAI?'<span class="tail ai">AI收录</span>':'')+
       '<span class="cat">'+esc(f.category||'')+'</span></div></div>';
   }).join('');
   bindFavBtns($('blend-grid'));
@@ -1764,9 +2369,14 @@ function renderBlendPanel(){
     const ab=$('blend-ai');
     if(ab){
       const ok=ratioOk(ratioTotal());
+      const aiLeft=window.__trialLeft?window.__trialLeft('ai'):3;
+      const aiLocked=Number(aiLeft)<=0;
       ab.disabled=!ok;
-      ab.title=ok?'让 AI 针对本配方补充检测方法与标准号，并融合进上方对照表':'请先把各成分占比填到合计 100%';
+      /* 与 ai-fetch 一致：AI 查询额度用尽后显示锁定态，点击由 openPerm('ai') 提示 */
+      ab.classList.toggle('perm-locked',aiLocked);
+      ab.title=aiLocked?'AI 查询免费次数已用完':(ok?'让 AI 针对本配方补充检测方法与标准号，并融合进上方对照表':'请先把各成分占比填到合计 100%');
       ab.onclick=()=>{
+        if(aiLocked){if(window.__freeTrialDenied)window.__freeTrialDenied('ai');return}
         if(!BLEND.length||!ratioOk(ratioTotal())){showMsg('err','请先把各成分占比填到合计 100%。');return}
         runBlendAi(ab);
       };
@@ -1824,6 +2434,10 @@ function validateRatio(){
 function confirmBlend(){
   const v=validateRatio();
   if(!v.ok){alert(v.msg);return}
+  /* 1.5.1：「混合纤维」按每次确认生成扣 1 次（游客 / 管理员不限） */
+  if(window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,'blend')){
+    if(window.__freeTrialDenied)window.__freeTrialDenied('blend');return;
+  }
   BLEND_AI=null;      // 配方重新生成，旧的 AI 结果作废
   BLEND_RESULT=buildResult();renderBlendPanel();
 }
@@ -1939,7 +2553,7 @@ function runBlendAi(btn){
   if(!BLEND.length||!ratioOk(ratioTotal())){showMsg('err','请先把各成分占比填到合计 100%。');return}
   BLEND_AI_BUSY=true;
   if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>AI 分析中…'}
-  callLLM([{role:'system',content:blendAiSystemPrompt()},{role:'user',content:blendAiUserPrompt()}])
+  callLLM([{role:'system',content:blendAiSystemPrompt()},{role:'user',content:blendAiUserPrompt()}],'ai')
     .then(txt=>{
       let obj;
       try{
@@ -1962,6 +2576,7 @@ function runBlendAi(btn){
       showMsg('ok','AI 已补充 '+res.rows.length+' 条检测对照，已融合进上方对照表。');
     })
     .catch(e=>{
+      if(e&&e.freeTrial)return;
       let m=String((e&&e.message)||e);
       if(!/^请求失败/.test(m))m='请求失败：'+m;
       showMsg('err',esc(m+'，请检查网络后重试'));
@@ -2098,8 +2713,10 @@ document.getElementById('id-reset').onclick=function(){document.getElementById('
 (function(){
 'use strict';
 /* ===== 常见纤维图片速查：与站内纤维一一对应 =====
-   显微图片：Wikimedia Commons（点开大图可查看来源与授权）。
-   无公开图谱者：依据 KB 中 longitudinal_morph / cross_section_morph 绘制形态示意图。 */
+   本站统一使用形态示意图：依据 KB 中 longitudinal_morph / cross_section_morph 绘制，
+   本地 file:// 与联网打开显示完全一致。IMG 表保留但不再用于展示（兼容旧引用）。
+   STATE_REFS 由下方「未知成分」示意图 IIFE 注入，供 AI识图比对实验现象参考图。 */
+var STATE_REFS=null;
 var IMG={
  F01:{u:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Algodon.jpg/480px-Algodon.jpg',o:'https://upload.wikimedia.org/wikipedia/commons/4/4c/Algodon.jpg',s:'光学显微 · 棉纤维',p:'https://commons.wikimedia.org/wiki/File:Algodon.jpg'},
  F02:{u:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/CSIRO_ScienceImage_7231_Flax_fibre.jpg/480px-CSIRO_ScienceImage_7231_Flax_fibre.jpg',o:'https://upload.wikimedia.org/wikipedia/commons/b/b9/CSIRO_ScienceImage_7231_Flax_fibre.jpg',s:'显微图谱 · 亚麻纤维',p:'https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_7231_Flax_fibre.jpg'},
@@ -2268,14 +2885,12 @@ function schematic(f){
     +(p.metallic?'<g fill="#FFF3D6" stroke="#4A3221" stroke-width="1"><path d="M40 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/></g>':'')+'<rect x="0" y="0" width="6" height="210" fill="'+main+'"/>'    +'<text x="276" y="191" font-size="10" fill="#4A3221" font-weight="900">横截面</text>'
     +'<text x="10" y="200" font-size="10" fill="#7A5B42" font-weight="700">'+p.shape+'</text></svg>';
 }
+/* 统一显示形态示意图：不再输出 IMG 表里的网络显微图，本地双击与联网打开完全一致。
+   large 参数保留以兼容旧调用（弹层里会另行切换 preserveAspectRatio 让示意图不裁切）。 */
 function media(f,large){
-  var m=IMG[f.fiber_id];
-  var sche='<div class="sche">'+schematic(f)+'</div>';
-  if(!m)return sche;
-  return '<img class="'+(large?'big':'')+'" src="'+m.u+'" data-orig="'+m.o+'" alt="'+esc(f.name_cn)+' 显微图" loading="lazy">'
-    +sche.replace('class="sche"','class="sche" style="display:none"');
+  return '<div class="sche">'+schematic(f)+'</div>';
 }
-/* 图片加载兜底：优先缩略图 → 原图 → 示意图；联网慢/离线时 5 秒后自动切示意图 */
+/* 旧的网络显微图加载兜底：速查板块已不再调用，保留函数以兼容其它可能的引用 */
 function armFallbacks(root){
   root.querySelectorAll('img[data-orig]').forEach(function(img){
     var fail=function(){
@@ -2296,8 +2911,14 @@ function renderAtlasCats(){
   var box=$('atlas-cats');
   box.innerHTML=CATS.map(function(c){return '<button class="cat'+(c.key===atlasCat?' active':'')+'" data-cat="'+esc(c.key)+'">'+esc(c.label)+'</button>'}).join('');
   box.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){atlasCat=b.dataset.cat;renderAtlasCats();renderAtlas()}});
+  var sb=$('sb-atlas-cats');
+  if(sb){var t=sb.querySelector('.sel-text');var c=CATS.filter(function(x){return x.key===atlasCat})[0]||CATS[0];t.textContent='纤维大类：'+c.label;sb.classList.toggle('has',atlasCat!=='all')}
 }
 function renderAtlas(){
+  /* 修改点：参考图免费次数用尽后，卡片整体显示上锁态，点击弹权限提示
+     （游客与未登录生效，管理员账号不限次数） */
+  var refLeft=window.__trialLeft?window.__trialLeft('ref'):3;
+  var refLocked=window.__trialLeft?refLeft<=0:false;
   var q=($('atlas-q').value||'').trim().toLowerCase();
   var cat=CATS.filter(function(c){return c.key===atlasCat})[0]||CATS[0];
   var all=allFibers();
@@ -2308,22 +2929,32 @@ function renderAtlas(){
   });
   $('atlas-count').innerHTML='收录 <b>'+list.length+'</b> / '+all.length+' 种';
   $('atlas-grid').innerHTML=list.length?list.map(function(f){
-    var m=IMG[f.fiber_id];
-    return '<div class="acard" data-id="'+esc(f.fiber_id)+'">'
-      +'<div class="aimg">'+media(f)+'<span class="tag'+(IMG[f.fiber_id]?' real':'')+'">'+(IMG[f.fiber_id]?'显微图谱':'形态示意')+'</span>'
+    return '<div class="acard'+(refLocked?' perm-locked':'')+'" data-id="'+esc(f.fiber_id)+'">'
+      +'<div class="aimg">'+media(f)+'<span class="tag">形态示意</span>'
       +'<span class="ftag">'+esc(fiberFeat(f).tag)+'</span></div>'
-      +'<div class="abody"><h4>'+esc(f.name_cn)+' <small>'+esc(f.name_en||'')+'</small></h4>'
+      +'<div class="abody"><h4>'+esc(f.name_cn)+' <small>'+esc(f.name_en||'')+'</small>'
+      +(refLocked?' <span class="lock-tag guest-lock">🔒</span>':'')+'</h4>'
       +'<span class="acat">'+esc(f.category||'')+'</span>'
       +'<div class="amorph">'+esc(f.longitudinal_morph||'—')+'</div></div></div>';
   }).join(''):'<div class="atlas-none">没有匹配的纤维，换个关键词试试。</div>';
   $('atlas-grid').querySelectorAll('.acard').forEach(function(c){
-    c.onclick=function(){var f=byId(c.dataset.id);if(f)openModal(f)};
+    c.onclick=function(){
+      if(c.classList.contains('perm-locked')){
+        if(window.__freeTrialDenied)window.__freeTrialDenied('ref');
+        return;
+      }
+      var f=byId(c.dataset.id);if(f)openModal(f);
+    };
   });
-  armFallbacks($('atlas-grid'));
 }
+/* 暴露给权限层：额度变化后重新渲染速查卡片 / 快速查询的上锁态 */
+window.__renderAtlas=renderAtlas;
+window.__renderGrid=renderGrid;
 function closeModal(){$('atlas-modal').classList.remove('open')}
 function openModal(f){
-  var m=IMG[f.fiber_id];
+  if(window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,'ref')){
+    if(window.__freeTrialDenied)window.__freeTrialDenied('ref');return;
+  }
   var html='<button class="mclose" id="atlas-mclose" aria-label="关闭">✕</button>'
     +'<div class="mgrid"><div class="mimg">'+media(f,true)+'<span class="ftag">'+esc(fiberFeat(f).tag)+'</span></div><div class="minfo">'
     +'<h3>'+esc(f.name_cn)+'</h3><div class="men">'+esc(f.name_en||'')+'</div>'
@@ -2331,12 +2962,10 @@ function openModal(f){
     +'<dt>纵向形态</dt><dd>'+esc(f.longitudinal_morph||'—')+'</dd>'
     +'<dt>横截面形态</dt><dd>'+esc(f.cross_section_morph||'—')+'</dd>'
     +'<dt>成分</dt><dd>'+esc(f.composition||'—')+'</dd>'
-    +(m?'<div class="msrc">图片：'+esc(m.s)+' · <a href="'+m.p+'" target="_blank" rel="noopener">查看来源与授权 ↗</a></div>'
-       :'<div class="msrc">示意图依据知识库中的纵向形态「'+esc(f.longitudinal_morph||'—')+'」与横截面「'+esc(f.cross_section_morph||'—')+'」精细绘制。</div>')
+    +'<div class="msrc">本站统一采用依据知识库形态文字绘制的形态示意图（纵向形态「'+esc(f.longitudinal_morph||'—')+'」、横截面「'+esc(f.cross_section_morph||'—')+'」），本地与网页显示一致。</div>'
     +'<div class="mactions"><button class="btn" id="atlas-go">在「已知成分」中查看</button></div>'
     +'</div></div>';
   $('atlas-mbox').innerHTML=html;
-  armFallbacks($('atlas-mbox'));
   // 弹层里让示意图完整显示（卡片用 slice 铺满，弹层用 meet 不裁切）
   var svg=$('atlas-mbox').querySelector('.sche svg');
   if(svg)svg.setAttribute('preserveAspectRatio','xMidYMid meet');
@@ -2472,6 +3101,21 @@ renderAtlas();
     '不规则':{d:'横截面形状不规则，边缘起伏，无明显几何规律。',f:['蚕丝（柞蚕丝）','部分再生纤维','异形纤维'],t:'不规则截面单独判别力有限，应与纵向形态及其他试验结果联合判断。'}
   };
 
+  /* 把实验现象参考图库暴露给外层 IIFE 的「AI识图」使用：
+     openByKey 可按现象名称直接打开对应参考图弹层，供识图结论一键跳转。 */
+  STATE_REFS={
+    STATES:STATES, INFO:INFO, DRAW:DRAW,
+    openByKey:function(k){
+      if(window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,'ident')){
+        if(window.__freeTrialDenied)window.__freeTrialDenied('ident');return false;
+      }
+      for(var g in STATES){
+        if(STATES[g].keys.indexOf(k)>=0){currentGroup=g;render(k);modal.classList.add('open');return true}
+      }
+      return false;
+    }
+  };
+
   var currentGroup='';
   function render(k){
     var cfg=STATES[currentGroup],info=INFO[k]||{};
@@ -2495,6 +3139,10 @@ renderAtlas();
   }
   function open(g,btn){
     var cfg=STATES[g];if(!cfg)return;
+    /* 1.5.1：查图（未知成分参考图）与整个未知成分板块共用同一每日额度，用尽则不打开弹窗并弹权限提示 */
+    if(window.__consumeFreeTrial&&!window.__consumeFreeTrial(null,'ident')){
+      if(window.__freeTrialDenied)window.__freeTrialDenied('ident');return;
+    }
     var sel=btn&&btn.parentNode&&btn.parentNode.parentNode?btn.parentNode.parentNode.querySelector('select'):null;
     var v=sel?sel.value:'';
     currentGroup=g;
@@ -2506,8 +3154,882 @@ renderAtlas();
   modal.addEventListener('click',function(e){if(e.target===this)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 })();
+
+/* ===== AI识图：视觉大模型直读图片 + 本站知识库候选辅助 =====
+   实现说明：内置 deepseek-flash（V4.1 Flash）原生支持多模态视觉理解，
+   messages 可直接传 image_url（dataURL），无需换 Key 或 API 地址。
+   流程：
+   1) 用 canvas 提取图片统计特征作为辅助参考（保留原有打分逻辑）；
+   2) 与「纤维形态示意图 + fiberFeat 特征标签 + KB 形态文字」及「8 组实验现象参考图 + 描述」
+      组织成文字特征清单，取 Top-N 候选；
+   3) 把原图 + 用户描述 + 候选清单一起交给视觉模型，让模型直接看图判断。
+   全程复用内置 Key，不新增任何外部资源。 */
+
+/* ---------- 参考图库组织 ---------- */
+function aiHexRgb(hex){
+  var h=String(hex||'#888888').replace('#','');
+  if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');
+  return [parseInt(h.slice(0,2),16)||136,parseInt(h.slice(2,4),16)||136,parseInt(h.slice(4,6),16)||136];
+}
+function aiColorDist(a,b){
+  var x=aiHexRgb(a),y=aiHexRgb(b),s=0;
+  for(var i=0;i<3;i++)s+=Math.pow(x[i]-y[i],2);
+  return Math.sqrt(s)/(255*Math.sqrt(3));
+}
+/* 纤维参考：schematic() 形态示意图 + fiberFeat() 特征标签 + KB 形态文字 */
+function aiFiberRefs(){
+  return allFibers().map(function(f){
+    var p=fiberFeat(f);
+    var L=f.longitudinal_morph||'',C=f.cross_section_morph||'';
+    var kw=[f.name_cn,f.name_en,f.aliases,f.category,L,C,p.tag,p.shape].join(' ');
+    var edges=p.ls==='smooth'?0.25:(p.ls==='stripe'?0.38:0.68);
+    return {
+      kind:'fiber', id:f.fiber_id, name:f.name_cn+(f.name_en?'（'+f.name_en+'）':''),
+      ref:'形态示意图 · '+f.fiber_id,
+      text:'纤维「'+f.name_cn+'」：纵向 '+L+'；横截面 '+C+'；示意图特征 '+p.tag+' / '+p.shape+'。',
+      kw:kw,
+      expect:{color:p.color,lum:.58,sat:.45,edges:edges,orient:p.ls==='twist' ? .36 : (p.ls==='smooth' ? .48 : .3),aspect:2.1}
+    };
+  });
+}
+/* 实验现象参考：期望特征只从参考图名称 / 描述字面推导，不臆造 */
+function aiStateExpect(k){
+  var e={color:'#5FAE7E',lum:.58,sat:.42,edges:.45,orient:.5,aspect:1.4};
+  if(/黑烟|浓黑|黑褐|黑色|硬黑珠|黑珠/.test(k)){e.color='#2E2824';e.lum=.24;e.sat=.12;e.edges=.5;e.aspect=1.5}
+  else if(/黄焰/.test(k)){e.color='#FFD84D';e.lum=.82;e.sat=.78;e.edges=.32;e.aspect=1.5}
+  else if(/几乎无焰/.test(k)){e.color='#8A5A32';e.lum=.42;e.sat=.35;e.edges=.35;e.aspect=1.5}
+  else if(/灰白细灰|基本无残渣/.test(k)){e.color='#9A8E7E';e.lum=.8;e.sat=.1;e.edges=.3;e.aspect=1.5}
+  else if(/浅褐硬珠/.test(k)){e.color='#8A5A32';e.lum=.45;e.sat=.5;e.edges=.48;e.aspect=1.4}
+  else if(/溶解|浮水面|沉底/.test(k)){e.color='#CFE8F2';e.lum=.82;e.sat=.24;e.edges=.2;e.aspect=1.6}
+  else if(/扁平带转曲|横节竖纹|鳞片覆盖|双丝并列|纵向沟槽|表面光滑/.test(k)){e.color='#5FAE7E';e.lum=.62;e.sat=.45;e.edges=.62;e.orient=.3;e.aspect=2.2}
+  else if(/腰圆形|锯齿形|三角形|圆形|不规则/.test(k)){e.color='#5FAE7E';e.lum=.62;e.sat=.45;e.edges=.55;e.orient=.5;e.aspect=1.1}
+  else if(/不熔不缩|熔缩不滴|熔融滴落|离火快燃|离火慢燃|离火自熄/.test(k)){e.color='#F29A3C';e.lum=.6;e.sat=.6;e.edges=.42;e.aspect=1.5}
+  return e;
+}
+function aiStateRefs(){
+  var out=[];
+  if(!STATE_REFS)return out;
+  Object.keys(STATE_REFS.STATES).forEach(function(g){
+    var cfg=STATE_REFS.STATES[g];
+    cfg.keys.forEach(function(k){
+      var info=STATE_REFS.INFO[k]||{};
+      // 从 DRAW[k]() 绘制的参考图 SVG 中提取图内文字说明，作为比对上下文的一部分
+      var cap='';
+      if(STATE_REFS.DRAW&&STATE_REFS.DRAW[k]){
+        cap=(String(STATE_REFS.DRAW[k]()).match(/<text[^>]*>[^<]*<\/text>/g)||[])
+          .map(function(x){return x.replace(/<[^>]*>/g,'')}).join('；');
+      }
+      var kw=[k,cfg.title,info.d||'',info.t||'',cap].concat(info.f||[]).join(' ');
+      out.push({
+        kind:'state', id:k, name:k, group:cfg.title,
+        ref:'实验现象参考图 · '+cfg.title+' · '+k,
+        text:'实验现象「'+k+'」（'+cfg.title+'）：'+(info.d||'')+' 判别要点：'+(info.t||'')+' 常见对应：'+(info.f||[]).join('、')+'。参考图说明：'+cap+'。',
+        kw:kw, expect:aiStateExpect(k)
+      });
+    });
+  });
+  return out;
+}
+
+/* ---------- 上传图片的量化特征提取（canvas，file:// 下同样可用） ---------- */
+function aiLoadImage(src){
+  return new Promise(function(res,rej){
+    var im=new Image();
+    im.onload=function(){res(im)};
+    im.onerror=function(){rej(new Error('图片解码失败'))};
+    im.src=src;
+  });
+}
+function aiImageFeatures(im){
+  return new Promise(function(res){
+    var w=72,h=72,c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    var ctx=c.getContext('2d',{willReadFrequently:true});
+    if(!ctx){res(null);return}
+    ctx.drawImage(im,0,0,w,h);
+    var d;try{d=ctx.getImageData(0,0,w,h).data}catch(e){res(null);return}
+    var buckets={},sumL=0,sumS=0,n=w*h;
+    for(var i=0;i<d.length;i+=4){
+      var r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      sumL+=(mx+mn)/510;
+      var den=255-Math.abs(mx+mn-255);
+      sumS+=(mx===mn||den===0?0:(mx-mn)/den);
+      var key=(r>>5)+','+(g>>5)+','+(b>>5);
+      buckets[key]=(buckets[key]||0)+1;
+    }
+    var top=Object.keys(buckets).sort(function(a,b){return buckets[b]-buckets[a]})[0]||'4,4,4';
+    var rgb=top.split(',').map(function(v){return Math.min(255,Number(v)*32+16)});
+    var dom='#'+rgb.map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('');
+    function lum(idx){return (d[idx]*.299+d[idx+1]*.587+d[idx+2]*.114)/255}
+    var gx=0,gy=0,edges=0,cnt=0;
+    for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){
+      var idx=(y*w+x)*4;
+      var dx=Math.abs(lum(idx)-lum(idx+4)),dy=Math.abs(lum(idx)-lum(idx+w*4));
+      gx+=dx;gy+=dy;if(dx+dy>.18)edges++;cnt++;
+    }
+    res({主色:dom,亮度:+(sumL/n).toFixed(2),饱和度:+(sumS/n).toFixed(2),
+        边缘密度:+(edges/cnt).toFixed(3),纹理方向:+(gx+gy?gx/(gx+gy):.5).toFixed(2),
+        长宽比:+(im.naturalWidth/im.naturalHeight||1).toFixed(2)});
+  });
+}
+/* 特征打分：图像相似度 + 用户文字关键词命中（文字描述优先） */
+function aiScore(feat,ref,text){
+  var e=ref.expect,s=0;
+  s+=(1-aiColorDist(feat.主色,e.color))*18;
+  s+=(1-Math.min(1,Math.abs(feat.亮度-e.lum)*2))*13;
+  s+=(1-Math.min(1,Math.abs(feat.饱和度-e.sat)*2))*8;
+  s+=(1-Math.min(1,Math.abs(feat.边缘密度-e.edges)*1.8))*11;
+  s+=(1-Math.abs(feat.纹理方向-e.orient))*7;
+  s+=Math.max(0,1-Math.abs(Math.log(feat.长宽比/e.aspect)))*5;
+  var hits=0;
+  if(text){
+    var toks=text.match(/[一-龥A-Za-z0-9]{2,}/g)||[];
+    toks.forEach(function(t){
+      if(ref.kw.indexOf(t)>=0)hits+=1;
+      else if(t.length>2){for(var i=0;i<t.length-1;i++){if(ref.kw.indexOf(t.slice(i,i+2))>=0){hits+=.5;break}}}
+    });
+  }
+  s+=Math.min(32,hits*11);
+  return s;
+}
+function aiRank(feats,text){
+  var refs=aiFiberRefs().concat(aiStateRefs());
+  return refs.map(function(r){
+    var sc=0;
+    if(feats.length){feats.forEach(function(ft){sc+=aiScore(ft,r,text)});sc/=feats.length}
+    else if(text){
+      var hits=0;(text.match(/[一-龥A-Za-z0-9]{2,}/g)||[]).forEach(function(t){if(r.kw.indexOf(t)>=0)hits++});
+      sc=hits*12;
+    }
+    r.score=+sc.toFixed(1);return r;
+  }).sort(function(a,b){return b.score-a.score}).slice(0,8);
+}
+
+/* ---------- 会话交互 ---------- */
+var aiPending=[];   // 待发送图片：{name,src(dataURL)}
+function aiMsg(role,html){
+  var box=$('ai-msgs'),row=document.createElement('div');
+  row.className='ai-msg '+(role==='user'?'user':'ai');
+  row.innerHTML='<div class="ai-ava">'+(role==='user'?'我':'纤')+'</div><div class="ai-bubble">'+html+'</div>';
+  box.appendChild(row);box.scrollTop=box.scrollHeight;
+  return row.querySelector('.ai-bubble');
+}
+function aiRenderPreviews(){
+  var box=$('ai-previews');
+  box.innerHTML=aiPending.map(function(p,i){
+    return '<div class="ai-thumb"><img src="'+p.src+'" alt="'+esc(p.name)+'"><button type="button" data-i="'+i+'" title="删除">✕</button></div>';
+  }).join('');
+  box.querySelectorAll('button[data-i]').forEach(function(b){
+    b.onclick=function(){aiPending.splice(Number(b.dataset.i),1);aiRenderPreviews()};
+  });
+}
+$('ai-file').addEventListener('change',function(e){
+  var files=Array.prototype.slice.call(e.target.files||[]).filter(function(f){return /^image\//.test(f.type)}).slice(0,6);
+  files.forEach(function(file){
+    var reader=new FileReader();
+    reader.onload=function(){aiPending.push({name:file.name,src:reader.result});aiRenderPreviews()};
+    reader.readAsDataURL(file);
+  });
+  e.target.value='';
+});
+$('ai-input').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend()}
+});
+$('ai-send').onclick=function(){aiSend()};
+$('ai-clear').onclick=function(){
+  aiPending=[];aiRenderPreviews();$('ai-input').value='';
+  $('ai-msgs').innerHTML='<div class="ai-msg"><div class="ai-ava">纤</div><div class="ai-bubble">会话已清空。上传图片或描述你观察到的形态 / 现象，我会重新比对参考图库。</div></div>';
+};
+/* 解析大模型返回（容忍代码块与前后多余文字） */
+function aiParseJson(s){
+  try{
+    var t=String(s||'').replace(/```(?:json)?/gi,'').trim(),a=t.indexOf('{'),b=t.lastIndexOf('}');
+    if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));
+  }catch(e){}
+  return null;
+}
+function aiCandsHtml(ranked){
+  return '<ul class="ai-cands">'+ranked.map(function(r,i){
+    return '<li>'+(i+1)+'. '+esc(r.ref)+'（'+esc(r.name)+'） · 匹配 '+r.score+' 分</li>';
+  }).join('')+'</ul>';
+}
+function aiResultHtml(v,ranked){
+  v=v||{};
+  var needs=Array.isArray(v.needs)?v.needs:[];
+  var obs=Array.isArray(v.observations)?v.observations:[];
+  var noRef=/未能可靠匹配|无法匹配|不确定|未匹配/;
+  var obsHtml=obs.length?obs.map(function(o,i){
+    var d=o&&o.desc?esc(o.desc):'（无可描述现象）';
+    var ref=o&&o.ref?String(o.ref):'';
+    var ok=ref&&!noRef.test(ref);
+    var btn=ok
+      ?'<button type="button" class="btn ghost ai-obs-btn" data-ref="'+esc(ref)+'">查看对应图片 ↗</button>'
+      :'<span class="ai-note-tip">无对应参考图</span>';
+    return '<div class="ai-res-line ai-obs-line"><b>'+(i+1)+'. '+d+'</b> '+btn+'</div>';
+  }).join(''):'<div class="ai-res-line">未能从图片中提取足够的可观察现象。</div>';
+  return '<div class="ai-res">'
+    +'<div class="ai-res-line"><b>现象描述：</b></div>'+obsHtml
+    +'<div class="ai-res-line"><b>匹配依据：</b>'+esc(v.match_basis||'请结合实验现象人工核对。')+'</div>'
+    +'<div class="ai-res-jump ai-jumps"></div>'
+    +'<div class="ai-res-line"><b>不确定性说明：</b>'+esc(v.uncertainty||'高：信息不足，无法可靠匹配。')+'</div>'
+    +(needs.length?'<div class="ai-res-line"><b>还需补充观察：</b>'+esc(needs.join('；'))+'</div>':'')
+    +'<div class="ai-res-disc">说明：本结果仅为现象比对，不构成纤维种类判定；以实验室检测为准。</div></div>';
+}
+function aiHasState(k){
+  return !!(STATE_REFS&&STATE_REFS.STATES&&Object.keys(STATE_REFS.STATES).some(function(g){
+    return STATE_REFS.STATES[g].keys.indexOf(k)>=0;
+  }));
+}
+function bindJumps(bubble,v,ranked){
+  var box=bubble.querySelector('.ai-jumps');if(!box)return;
+  bubble.querySelectorAll('.ai-obs-btn').forEach(function(btn){
+    var ref=btn.getAttribute('data-ref')||'';
+    var hit=(ranked||[]).filter(function(r){return r.ref===ref||r.name===ref})[0];
+    if(hit){btn.onclick=function(){STATE_REFS.openByKey(hit.id)}}
+    else{btn.disabled=true;btn.textContent='参考图未找到';}
+  });
+  var list=[],seen={};
+  function add(t,fn,key){
+    if(key&&seen[key])return;
+    if(key)seen[key]=1;
+    list.push({t:t,fn:fn});
+  }
+  var matched=(v&&v.matched_ref)||'';
+  var noMatch=/未能可靠匹配|无法匹配|不确定|未匹配/.test(matched);
+  var hit=null;
+  if(matched&&!noMatch&&ranked){
+    hit=ranked.filter(function(r){return r.ref===matched||r.name===matched})[0]||null;
+  }
+  if(hit){
+    add('查看对应图片 · '+hit.name,function(){STATE_REFS.openByKey(hit.id)},'state:'+hit.id);
+  }
+  (v&&v.state_keys||[]).forEach(function(k){
+    if(aiHasState(k))add('查看实验现象参考图 · '+k,function(){STATE_REFS.openByKey(k)},'state:'+k);
+  });
+  if(!list.length){
+    box.innerHTML='<span class="ai-note-tip">未匹配到可靠的参考图，本次不提供跳转；请按「还需补充观察」提示补做实验后再比对。</span>';
+    return;
+  }
+  box.innerHTML=list.map(function(x,i){return '<button type="button" class="btn ghost" data-i="'+i+'">'+esc(x.t)+' ↗</button>'}).join('');
+  box.querySelectorAll('button[data-i]').forEach(function(b){b.onclick=function(){list[Number(b.dataset.i)].fn()}});
+}
+async function aiSend(){
+  var btn=$('ai-send');if(btn.disabled)return;
+  var text=($('ai-input').value||'').trim(),imgs=aiPending.slice();
+  if(!text&&!imgs.length){showMsg('info','请先上传图片或输入文字描述。');return}
+  var parts=[];
+  if(text)parts.push(esc(text));
+  if(imgs.length)parts.push('<div class="ai-imgs">'+imgs.map(function(p){
+    return '<img class="ai-msg-img" src="'+p.src+'" alt="'+esc(p.name)+'">';
+  }).join('')+'</div>');
+  aiMsg('user',parts.join('')||'（仅上传图片）');
+  $('ai-input').value='';aiPending=[];aiRenderPreviews();
+  var loading=aiMsg('ai','<span class="ai-loading">正在提取图片特征并比对参考图库…</span>');
+  btn.disabled=true;
+  var feats=[];
+  try{
+    for(var i=0;i<imgs.length;i++){
+      var im=await aiLoadImage(imgs[i].src),ft=await aiImageFeatures(im);
+      if(ft)feats.push(ft);
+    }
+    var ranked=aiRank(feats,text);
+    var stateRefs=aiStateRefs();
+    if(!ranked.length&&!stateRefs.length)throw new Error('参考图库为空');
+    var sys='你是纺织纤维实验现象记录与参考图比对助手。用户上传了实验现象照片（图片会随消息一起传入），并提供文字描述。\n'
+      +'严禁做的事：不要直接判断这是什么纤维；不要基于少量图片给出任何确定性鉴别结论；不要编造未观察到的现象。\n'
+      +'你只做三件事：\n'
+      +'1) 客观描述图片中可观察到的现象（火焰颜色、烟雾、残渣形态与颜色、溶解/沉浮、纤维形态等），只写你确实看到或用户明确描述的；\n'
+      +'2) 与下方给出的「未知成分」实验现象参考图完整清单比对，先判断图片属于哪一类现象（如燃烧/溶解/浮沉/显微形态），只在该类别内选出最相近的一张，说明匹配依据（哪些可见特征与它相似）；'
+      +'严禁跨类别匹配：出现火焰、冒烟、熔融、焦黑残渣的照片绝不能匹配到「溶解」「浮水面」「沉底」等溶解/浮沉类参考图；\n'
+      +'3) 说明不确定性：相似不等于鉴定，信息不足时明确标注不确定，并列出还需补充观察/检测的特征。\n'
+      +'请严格只返回 JSON（不要 Markdown 代码块、不要多余文字），字段：\n'
+      +'{"observations":['
+      +'{"desc":"客观描述这一条现象，如近火反应/火焰颜色/残渣形态/烟雾/溶解/沉浮等，不做纤维判断",'
+      +'"ref":"与这一条现象最相近的参考图名称，须来自下方候选清单中的原名称；该项无相近图时写「未能可靠匹配」"}'
+      +'],'
+      +'"match_basis":"匹配依据：整体说明哪些可见特征与参考图相似，并说明相似不等于确认",'
+      +'"uncertainty":"不确定性说明：高/中/低 + 为什么不能下定论 + 相似图可能不止一张",'
+      +'"needs":["还需补充观察的特征或检测项"],'
+      +'"state_keys":["候选中的现象名称"]}\n'
+      +'要求：把观察到的每一类现象都单独列成一条 observations（近火反应、残渣形态、烟雾等各算一条），每条都尽量给出对应的 ref；'
+      +'ref 必须是候选清单中的原名称，便于页面在该条现象旁生成跳转按钮；'
+      +'某条现象若不属于清单任何一类或看不清，该条 ref 必须写「未能可靠匹配」；'
+      +'全部现象都不匹配时 observations 里每条 ref 都写「未能可靠匹配」，state_keys 留空数组；'
+      +'信息不足时 uncertainty 写「高」并认真填写 needs；不得输出纤维种类结论；'
+      +'结尾不要写免责声明，页面会统一显示。';
+    var cands=stateRefs.map(function(r,i){
+      return (i+1)+'. '+r.ref+'｜名称：'+r.name+'｜现象说明：'+(r.text||'');
+    }).join('\n');
+    var userText='用户描述：'+(text||'（未填写，仅上传图片）')+'\n'
+      +'图片量化特征（本地颜色统计，仅供参考，不作为类别依据）：'+JSON.stringify(feats)+'\n'
+      +'「未知成分」实验现象参考图完整清单（共 '+stateRefs.length+' 张，请逐张比对）：\n'+cands
+      +'\n请只依据上传图片中实际可见的现象与上述参考图清单比对；若都不像，就写「未能可靠匹配」，不要勉强选一张。';
+    var content=[{type:'text',text:userText}];
+    imgs.forEach(function(p){content.push({type:'image_url',image_url:{url:p.src}})});
+    var raw=await callLLM([{role:'system',content:sys},{role:'user',content:content}],'aivision');
+    var v=aiParseJson(raw);
+    loading.innerHTML=aiResultHtml(v,ranked);
+    bindJumps(loading,v,stateRefs);
+  }catch(e){
+    if(e&&e.freeTrial){loading.innerHTML='<b>AI 免费体验次数已用完</b><div class="ai-res-disc">请登录或切换至有权限的账号后继续。</div>';return}
+    var fallback=[];try{fallback=aiRank(feats,text)}catch(e2){}
+    loading.innerHTML='<b>AI 解释生成失败：</b>'+esc(e&&e.message||e)
+      +'<br>本地特征初筛候选如下（仅供参考）：'+(fallback.length?aiCandsHtml(fallback):'无')
+      +'<div class="ai-res-jump ai-jumps"></div>'
+      +'<div class="ai-res-disc">说明：本地特征初筛，不构成纤维种类判定；以实验室检测为准。</div>';
+    bindJumps(loading,null,fallback);
+    showMsg('err','AI识图请求失败：'+esc(e&&e.message||e));
+  }finally{
+    btn.disabled=false;
+  }
+}
+document.querySelector('.tabs button[data-view="about"]').addEventListener('click',function(){
+  setTimeout(function(){if($('ai-input'))$('ai-input').focus()},0);
+});
 })();
 
+</script>
+
+<!-- ========== 1.4.7 新增：三个独立弹层（不覆盖 AI识图 页面） ========== -->
+<div class="ui-mask" id="help-mask"><div class="ui-box" id="help-box">
+  <button type="button" class="ui-close" aria-label="关闭">✕</button>
+  <h2 class="ui-title">使用说明</h2>
+  <div id="help-content">
+    <!-- 以下内容取自 1.4.0 原 #view-about，仅按弹窗样式适配；about-fibers 改为 help-fibers 以免 ID 冲突 -->
+    <h2>怎么用</h2>
+    <ul>
+      <li><b>已知成分</b>：点顶部「已知成分」进入，下含三个子功能——<b>快速查询</b>（按名称 / 英文名 / 俗称 / 成分检索）、<b>混合纤维</b>（成分配比 + 可检测方法对照）与<b>我的收藏</b>（⭐ 收藏夹）。</li>
+      <li><b>直接搜</b>：在「快速查询」输入纤维名、英文名、俗称或成分关键词，例如 <code>涤纶</code>、<code>PET</code>、<code>天丝</code>、<code>芳纶</code>，结果实时筛出。</li>
+      <li><b>结构化筛选</b>：筛选区可按<b>纤维大类</b>、<b>检测方法</b>两个维度组合筛选，与搜索框、分类标签取交集联动，实时显示命中数，「清空筛选」一键复位。展开的选项<b>每行一项、纵向排列</b>，可上下滑动浏览。</li>
+      <li><b>两种视图</b>：结果可在<b>卡片</b>与<b>对照表</b>间切换；对照表为一行一条（纤维名称 / 英文名 / 类别 / 成分 / 检测方法 / 标准号 / 关键要点），便于直接抄录核对。</li>
+      <li><b>看对照</b>：点任意卡片，右侧显示<b>成分</b>、<b>快速检测</b>和<b>「具体检测 ↔ 标准号」对照表</b>，一行一条，点标准号可直接打开该标准的预览 / 详情页。</li>
+      <li><b>⭐ 收藏</b>：每张纤维卡片右上角都有五角星，点一下由灰色变金黄即<b>收藏</b>，在「已知成分 → 我的收藏」里集中查看、取消收藏或一键查看详情；收藏存在本机浏览器，刷新不丢失。</li>
+      <li><b>未知成分</b>：面对未知样品，进入「未知成分」向导，按燃烧、镜检、溶解等证据分流初判（<b>初筛 · 非最终判定</b>），可一键载入纯棉、涤棉混纺两个示例。</li>
+      <li><b>混合纤维</b>：在「已知成分 → 混合纤维」把纤维拖入配比窗口并填写占比，<b>各成分占比合计必须等于 100%</b> 才可生成；结果给出<b>「成分配比」</b>表与<b>「可检测方法 / 标准号对照」</b>表（附定量提示），不做性能推算。</li>
+      <li><b>查不到？</b>：搜索无结果时点「用 AI 查询」，点击即可用 AI 检索该纤维并生成结构化条目，确认后存入「我的收藏」，下次即可直接查到。</li>
+    </ul>
+    <h3>数据说明</h3>
+    <ul>
+      <li>内置 <b id="help-fibers">0</b> 种纤维，覆盖天然植物 / 动物纤维、再生纤维、合成纤维、高性能纤维、无机纤维与生物基纤维。</li>
+      <li>所有标准号均来自已核验清单（FZ/T 01057 鉴别系列、GB/T 2910 定量系列、GB/T 29862 标识等）；无专用定量标准者明确标注"按 GB/T 2910.1 通则选择方法"。</li>
+      <li>每个标准号均可点击直达官方预览页：国家标准走<b>国家标准全文公开系统</b>（可在线预览全文），行业标准走<b>全国标准信息公共服务平台</b>，ISO 标准走 <b>ISO 官网</b>详情页与 OBP 在线预览。</li>
+      <li>状态标记：<span class="st cur">现行</span><span class="st soon">即将替代</span><span class="st new">未实施</span>，未实施标准不可作为当前判定依据。</li>
+    </ul>
+    <h3>边界</h3>
+    <ul><li>不转载标准全文，只提供标准号、适用范围与官方预览入口；具体试验步骤与试剂配制请查标准原文。</li><li>AI 检索结果建议核对来源后再作为正式依据。</li></ul>
+  </div>
+</div></div>
+
+<div class="ui-mask" id="settings-mask"><div class="ui-box" id="settings-box">
+  <button type="button" class="ui-close" aria-label="关闭">✕</button>
+  <h2 class="ui-title">设置</h2>
+  <div id="settings-content"></div>
+</div></div>
+
+<div class="ui-mask" id="auth-mask"><div class="ui-box narrow" id="auth-box">
+  <button type="button" class="ui-close" aria-label="关闭">✕</button>
+  <h2 class="ui-title" id="auth-title">登录 / 注册</h2>
+  <div id="auth-content"></div>
+</div></div>
+
+<!-- 1.4.7 新增：统一权限提示弹窗（未登录 / 游客访问受限功能） -->
+<div class="ui-mask" id="perm-mask"><div class="ui-box narrow" id="perm-box">
+  <button type="button" class="ui-close" aria-label="关闭">✕</button>
+  <h2 class="ui-title">权限提示</h2>
+  <div id="perm-content"></div>
+  <div class="set-actions">
+    <button type="button" class="btn" id="perm-login">去登录</button>
+    <button type="button" class="btn ghost" id="perm-cancel">知道了</button>
+  </div>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   1.4.7 新增：右上角「使用说明 / 设置 / 登录注册」三个独立弹层
+   独立 localStorage key：fiber_quick_settings_v1 / fiber_quick_accounts_v1
+   / fiber_quick_session_v1，不与 fiber_quick_kb_v1、fiber_quick_fav_v1 冲突。
+   ============================================================ */
+const SET_KEY='fiber_quick_settings_v1';
+const ACC_KEY='fiber_quick_accounts_v1';
+const SESSION_KEY='fiber_quick_session_v1';
+const FREE_KEY='fiber_quick_freetrial_v2';
+const DEF_SET={theme:'light',font:'medium',view:'card',pageSize:12,showAi:true,showTip:true};
+let SET=Object.assign({},DEF_SET);
+try{const s=JSON.parse(localStorage.getItem(SET_KEY)||'{}');if(s&&typeof s==='object')SET=Object.assign({},DEF_SET,s)}catch(e){}
+let openSet=null;   // 打开设置弹窗时的快照，供「取消」回滚
+
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+/* 1.5.1：按角色 / 按功能的每日免费额度，存储带本地日期，每天 00:00 自动重置 */
+const FREE_KINDS=['ai','aivision','ident','ref','blend','fav'];
+const GUEST_FREE_KINDS=['ai','aivision'];
+function freeToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function freshFreeCounts(){const o={};FREE_KINDS.forEach(function(k){o[k]=3});return o}
+let freeState={date:'',anon:freshFreeCounts(),guest:freshFreeCounts()};
+function readFreeState(){
+  let f=null;try{f=JSON.parse(lsGet(FREE_KEY)||'{}')}catch(e){}
+  const day=freeToday();
+  function pick(role){
+    const o=freshFreeCounts();
+    if(f&&f.date===day&&f[role])FREE_KINDS.forEach(function(k){
+      const v=Number(f[role][k]);if(Number.isFinite(v))o[k]=Math.max(0,Math.min(3,v));
+    });
+    return o;
+  }
+  freeState={date:day,anon:pick('anon'),guest:pick('guest')};
+  lsSet(FREE_KEY,JSON.stringify(freeState));
+}
+readFreeState();
+function ensureFreeDay(){if(freeState.date===freeToday())return false;readFreeState();return true}
+function trialNeeded(role,kind){
+  if(role==='admin')return false;
+  const ks=(role==='guest')?GUEST_FREE_KINDS:FREE_KINDS;
+  return ks.indexOf(kind)>=0;
+}
+function getFreeQuota(role,kind){
+  ensureFreeDay();
+  if(role==='admin'||!trialNeeded(role,kind))return Infinity;
+  const r=freeState[role]||freeState.anon;
+  return Math.max(0,Number(r[kind]||0));
+}
+/* 未登录用户用尽某功能后立刻退回「已知成分 → 快速查询」；游客 / 管理员不受影响 */
+const VIEW_TRIAL={ident:'ident',atlas:'ref',about:'aivision'};
+const SUB_TRIAL={blend:'blend',fav:'fav'};
+function trialRedirectOut(role,kind){
+  if(role!=='anon')return;
+  const el=document.querySelector('.view.active');
+  const v=el?(el.id||'').replace(/^view-/,''):'known';
+  if(VIEW_TRIAL[v]!==kind&&SUB_TRIAL[curSub]!==kind)return;
+  try{switchView('known');switchSub('browse')}catch(e){}
+}
+function consumeFree(role,kind){
+  if(!trialNeeded(role,kind))return true;
+  ensureFreeDay();
+  const q=getFreeQuota(role,kind);
+  if(q<=0)return false;
+  if(!freeState[role])freeState[role]=freshFreeCounts();
+  freeState[role][kind]=q-1;
+  lsSet(FREE_KEY,JSON.stringify(freeState));refreshPermissions();
+  if(freeState[role][kind]<=0)trialRedirectOut(role,kind);
+  return true;
+}
+/* 跨脚本作用域调用：kind 取 'ai' / 'aivision' / 'ident' / 'ref' / 'blend' / 'fav' */
+window.__consumeFreeTrial=function(role,kind){return consumeFree(role||currentRole(),kind)};
+window.__freeTrialDenied=function(kind){openPerm(kind||'ai')};
+/* 跨脚本作用域查询剩余免费次数（供卡片上锁态渲染；不限次数返回 Infinity） */
+window.__trialLeft=function(kind){return getFreeQuota(currentRole(),kind)};
+/* 前端演示用简易散列：绝不以明文保存密码（非安全加密，仅避免明文可见） */
+function pwdHash(s){
+  let h=5381;const str='fq144$'+String(s);
+  for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
+  return 'h'+h.toString(36);
+}
+function openMask(el){el.classList.add('open');document.body.style.overflow='hidden'}
+function closeMask(el){
+  el.classList.remove('open');
+  if(!document.querySelector('.ui-mask.open'))document.body.style.overflow='';
+}
+function bindMask(el){
+  el.addEventListener('click',e=>{if(e.target===el)closeMask(el)});
+  el.querySelector('.ui-close').onclick=()=>closeMask(el);
+}
+['help-mask','settings-mask','auth-mask','perm-mask'].forEach(function(id){bindMask($(id))});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const open=document.querySelector('.ui-mask.open');
+    if(open)closeMask(open);
+    $('hd-user-menu').classList.remove('open');
+    $('hd-user').setAttribute('aria-expanded','false');
+  }
+});
+
+/* ---------- 设置：应用 / 持久化 ---------- */
+function applySet(){
+  const h=document.documentElement;
+  h.setAttribute('data-theme',SET.theme);
+  h.setAttribute('data-font',SET.font);
+  h.classList.toggle('no-tip',!SET.showTip);
+  h.classList.toggle('hide-ai',!SET.showAi);
+  if(CARD_PAGE_SIZE!==SET.pageSize){
+    CARD_PAGE_SIZE=SET.pageSize;
+    browsePage=1;blendPage=1;
+  }
+  browseMode=SET.view;
+  const bm=$('browse-mode');
+  if(bm)bm.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.mode===SET.view)});
+  renderGrid();
+}
+function saveSet(){lsSet(SET_KEY,JSON.stringify(SET))}
+function segRow(label,key,opts){
+  return '<div class="set-row"><label>'+label+'</label><div class="seg" data-key="'+key+'">'
+    +opts.map(function(o){
+      return '<button type="button" data-val="'+o[0]+'"'+(SET[key]===o[0]?' class="active"':'')+'>'+o[1]+'</button>';
+    }).join('')+'</div></div>';
+}
+function exportFav(){
+  try{
+    const payload={version:'1.4.7',exported_at:new Date().toISOString(),favorites:FAVS.slice(),local:LOCAL.slice()};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fiber_favorites_1.4.7.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  }catch(e){showMsg('err','导出失败：'+e.message)}
+}
+function renderSettings(){
+  $('settings-content').innerHTML=
+    '<div class="set-group"><h3>外观</h3>'
+    +segRow('主题','theme',[['light','浅色'],['dark','深色'],['eye','护眼（低饱和）']])
+    +segRow('字体大小','font',[['small','小'],['medium','中'],['large','大']])
+    +'</div>'
+    +'<div class="set-group"><h3>浏览</h3>'
+    +segRow('默认视图','view',[['card','卡片'],['table','对照表']])
+    +segRow('每页显示条数','pageSize',[[10,'10'],[20,'20'],[50,'50']])
+    +'<p class="ui-hint">当前每页 '+CARD_PAGE_SIZE+' 条（原默认 12 条）；选择后即时生效。</p>'
+    +'</div>'
+    +'<div class="set-group"><h3>功能开关</h3>'
+    +segRow('显示 AI 相关提示','showAi',[[true,'开'],[false,'关']])
+    +segRow('启用悬停 tooltip','showTip',[[true,'开'],[false,'关']])
+    +'</div>'
+    +'<div class="set-group"><h3>数据管理</h3>'
+    +'<div class="btnrow">'
+    +'<button type="button" class="btn" id="set-export">导出收藏（JSON）</button>'
+    +'<button type="button" class="btn danger" id="set-clearfav">清空我的收藏</button>'
+    +'</div><p class="ui-hint">收藏数据仅保存在本机浏览器，建议先导出备份。</p></div>'
+    +'<div class="set-group"><h3>关于</h3><p class="ui-hint">版本 1.4.7 · 本地离线可用 · 数据仅存本地浏览器，不上传任何信息。AI 识图 / AI 检索需联网调用接口。</p></div>'
+    +'<div class="set-actions">'
+    +'<button type="button" class="btn" id="set-save">保存</button>'
+    +'<button type="button" class="btn ghost" id="set-cancel">取消</button>'
+    +'<button type="button" class="btn ghost" id="set-reset">恢复默认</button>'
+    +'</div>';
+  $('settings-content').querySelectorAll('.seg').forEach(function(seg){
+    seg.querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){
+        const k=seg.dataset.key;let v=b.dataset.val;
+        if(k==='showAi'||k==='showTip')v=(v==='true');
+        else if(k==='pageSize')v=Number(v);
+        SET[k]=v;
+        seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b)});
+        applySet();saveSet();
+      };
+    });
+  });
+  $('set-save').onclick=function(){saveSet();closeMask($('settings-mask'));showMsg('ok','设置已保存。')};
+  $('set-cancel').onclick=function(){
+    SET=Object.assign({},openSet||DEF_SET);applySet();saveSet();closeMask($('settings-mask'));
+  };
+  $('set-reset').onclick=function(){
+    if(!confirm('确定恢复默认设置？'))return;
+    SET=Object.assign({},DEF_SET);applySet();saveSet();renderSettings();showMsg('ok','已恢复默认设置。');
+  };
+  $('set-export').onclick=exportFav;
+  $('set-clearfav').onclick=function(){
+    if(!confirm('确定清空「我的收藏」？将同时清空星标收藏与 AI 收录记录，建议先导出备份。'))return;
+    LOCAL=[];FAVS=[];saveLocal();saveFav();renderAll();showMsg('ok','我的收藏已清空。');
+  };
+}
+
+/* ---------- 登录 / 注册（1.4.7：6 位数字账号 + 三级角色） ---------- */
+let accs=[];
+try{accs=JSON.parse(lsGet(ACC_KEY)||'[]');if(!Array.isArray(accs))accs=[]}catch(e){accs=[]}
+let authTab='login';
+function saveAccs(){lsSet(ACC_KEY,JSON.stringify(accs))}
+function findAcc(ident){
+  const k=String(ident||'').trim().toLowerCase();
+  return accs.find(function(a){
+    return a.username.toLowerCase()===k||a.phone===k||a.email.toLowerCase()===k;
+  });
+}
+function isPhone(s){return /^1\d{10}$/.test(s)}
+function isEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)}
+function isSixDigit(s){return /^\d{6}$/.test(String(s||''))}
+function isLoginId(s){return isSixDigit(s)||isPhone(s)||isEmail(s)}
+function genUsername(){
+  let u;
+  do{u=String(Math.floor(100000+Math.random()*900000))}while(accs.some(function(a){return a.username===u}));
+  return u;
+}
+/* 每次加载写入 / 纠正两个固定账号（校验值仅保留在代码中，不在界面展示） */
+function ensureFixedAccounts(){
+  const fixed=[
+    {username:'999999',phone:'',email:'',pwd:pwdHash('123456'),role:'guest',fixed:true},
+    {username:'000001',phone:'',email:'',pwd:pwdHash('123456'),role:'admin',fixed:true}
+  ];
+  let dirty=false;
+  fixed.forEach(function(f){
+    const i=accs.findIndex(function(a){return a.username===f.username});
+    if(i<0){accs.push(f);dirty=true;return}
+    if(accs[i].role!==f.role||accs[i].pwd!==f.pwd||!accs[i].fixed){
+      accs[i]=Object.assign({},accs[i],{role:f.role,pwd:f.pwd,fixed:true});dirty=true;
+    }
+  });
+  if(dirty)saveAccs();
+}
+function currentUser(){
+  let s=null;
+  try{s=JSON.parse(localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY)||'null')}catch(e){}
+  if(!s||!s.username)return null;
+  return accs.find(function(a){return a.username===s.username})||null;
+}
+function currentRole(){const a=currentUser();return a&&a.role||'anon'}
+const ROLE_RANK={anon:0,guest:1,admin:2};
+function updateUserUI(){
+  const a=currentUser(),btn=$('hd-user'),tip=$('hd-user-tip'),letter=$('hd-letter');
+  if(a){
+    const label=a.role==='admin'?'管理员':'游客';
+    btn.classList.add('logged');btn.setAttribute('aria-label','已登录：'+label);
+    tip.textContent='已登录：'+label;letter.textContent=a.username.charAt(0);
+    $('hd-menu-name').textContent=label;
+  }else{
+    btn.classList.remove('logged');btn.setAttribute('aria-label','登录');
+    tip.textContent='登录';letter.textContent='';$('hd-menu-name').textContent='';
+    $('hd-user-menu').classList.remove('open');btn.setAttribute('aria-expanded','false');
+  }
+  refreshPermissions();
+}
+function setSession(a,remember){
+  try{localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY)}catch(e){}
+  try{
+    (remember?localStorage:sessionStorage).setItem(SESSION_KEY,JSON.stringify({username:a.username,at:Date.now()}));
+  }catch(e){}
+  updateUserUI();
+}
+
+/* ---------- 1.4.7：三级权限 + 三次免费体验 ---------- */
+function setLockVisual(el,state,label,kind,title){
+  if(!el)return;
+  const locked=state==='locked',free=state==='free';
+  el.classList.toggle('perm-locked',locked);
+  el.classList.toggle('free-allowed',free);
+  let tag=null;
+  for(let i=0;i<el.children.length;i++){
+    if(el.children[i].classList&&el.children[i].classList.contains('lock-tag')){tag=el.children[i];break}
+  }
+  if(locked||free){
+    if(!tag){tag=document.createElement('span');tag.className='lock-tag';el.appendChild(tag)}
+    tag.className='lock-tag '+(kind||'')+(free?' free-left':'');
+    tag.textContent=label;
+    tag.title=title||'';
+  }else if(tag){tag.remove()}
+}
+function refreshFreeBadges(role){
+  const ai=$('ai-free-badge'),ref=$('atlas-free-badge'),idc=$('idchart-free-badge');
+  function badge(el,kind,name){
+    if(!el)return;
+    const left=getFreeQuota(role,kind);
+    if(!Number.isFinite(left)){el.style.display='none';el.textContent='';return}
+    el.style.display='inline-block';el.textContent=name+'免费体验剩余 '+left+' 次';
+  }
+  badge(ai,'aivision','AI识图');
+  badge(ref,'ref','参考图');
+  badge(idc,'ident','查图');
+}
+function refreshPermissions(){
+  const role=currentRole(),rank=ROLE_RANK[role]||0;
+  function apply(el,need){
+    if(!el)return;
+    const locked=rank<ROLE_RANK[need];
+    const label=locked?(need==='admin'?'🔒 管理员':'🔒'):'';
+    const title=locked?(need==='admin'?'该功能仅管理员可用':'请先登录账号后使用'):'';
+    setLockVisual(el,locked?'locked':'none',label,need==='admin'?'admin-lock':'guest-lock',title);
+  }
+  /* 1.5.1：按功能额度渲染入口状态；不限次数的功能（如游客的快速查询 / 未知成分 / 参考图）不加锁 */
+  function quotaVisual(el,kind,name){
+    if(role==='admin'){setLockVisual(el,'none');return}
+    const left=getFreeQuota(role,kind);
+    if(!Number.isFinite(left)){setLockVisual(el,'none');return}
+    if(left>0){setLockVisual(el,'free','免费 '+left,'guest-lock',name+'免费体验剩余 '+left+' 次，点击进入使用');return}
+    const tip=role==='guest'
+      ? name+'免费体验次数已用完，请使用管理员账号后继续'
+      : name+'免费体验次数已用完，请登录后继续使用';
+    setLockVisual(el,'locked','🔒','guest-lock',tip);
+  }
+  document.querySelectorAll('.tabs button[data-view]').forEach(function(b){
+    const v=b.dataset.view;
+    if(v==='ident'){quotaVisual(b,'ident','查图');return}
+    if(v==='atlas'){quotaVisual(b,'ref','参考图');return}
+    if(v==='about'){quotaVisual(b,'aivision','AI识图');return}
+    setLockVisual(b,'none');
+  });
+  document.querySelectorAll('#known-subtabs .subtab[data-sub]').forEach(function(b){
+    const s=b.dataset.sub;
+    if(s==='blend'){quotaVisual(b,'blend','混合纤维');return}
+    if(s==='fav'){quotaVisual(b,'fav','我的收藏');return}
+    setLockVisual(b,'none');
+  });
+  /* 查图按钮与整个未知成分板块共用 ident 额度；锁定时不禁用按钮，点击由 open() 拦截并弹权限提示 */
+  document.querySelectorAll('#view-ident .id-helpbtn').forEach(function(b){
+    if(role==='admin'){setLockVisual(b,'none');b.removeAttribute('title');return}
+    const left=getFreeQuota(role,'ident');
+    if(!Number.isFinite(left)){setLockVisual(b,'none');b.removeAttribute('title');return}
+    if(left>0){
+      const tip='剩余 '+left+' 次免费查图，点击查看参考图';
+      setLockVisual(b,'free','免费','guest-lock',tip);b.title=tip;
+    }else{
+      const tip=role==='guest'?'查图免费体验次数已用完，请使用管理员账号后继续':'请先登录账号后使用查图功能';
+      setLockVisual(b,'locked','🔒','guest-lock',tip);b.title=tip;
+    }
+  });
+  refreshFreeBadges(role);
+  /* 额度变化后刷新卡片上锁态，并同步两处 AI 查询按钮的锁定态 */
+  if(window.__renderAtlas)window.__renderAtlas();
+  if(window.__renderGrid)window.__renderGrid();
+  if(typeof renderBlendPanel==='function')renderBlendPanel();
+}
+function openPerm(kind){
+  /* 1.5.1：游客提示使用管理员账号，未登录提示登录；未登录入口统一用 anon 分支 */
+  const isGuest=currentRole()==='guest';
+  if(kind==='ai'||kind==='aivision'){
+    const tip=isGuest?'AI 免费体验次数已用完，请使用管理员账号后继续。':'登录后可继续使用 AI 功能。';
+    $('perm-content').innerHTML='<p class="perm-msg">AI 免费体验次数已用完</p>'
+      +'<p class="ui-hint">'+tip+'</p>';
+  }else if(kind==='ref'){
+    const tip=isGuest?'免费体验次数已用完，请使用管理员账号后继续查看参考图。':'登录后可继续查看参考图。';
+    $('perm-content').innerHTML='<p class="perm-msg">参考图免费体验次数已用完</p>'
+      +'<p class="ui-hint">'+tip+'</p>';
+  }else if(kind==='ident'||kind==='idchart'){
+    const tip=isGuest?'查图免费体验次数已用完，请使用管理员账号后继续。':'请先登录账号后使用查图功能。';
+    $('perm-content').innerHTML='<p class="perm-msg">查图免费体验次数已用完</p>'
+      +'<p class="ui-hint">'+tip+'</p>';
+  }else if(kind==='blend'||kind==='fav'){
+    const name=kind==='blend'?'混合纤维':'我的收藏';
+    const tip=isGuest?('请使用管理员账号后继续使用'+name+'。'):('登录后可继续使用'+name+'。');
+    $('perm-content').innerHTML='<p class="perm-msg">'+name+'免费体验次数已用完</p>'
+      +'<p class="ui-hint">'+tip+'</p>';
+  }else if(kind==='admin'){
+    $('perm-content').innerHTML='<p class="perm-msg">该功能仅管理员可用</p>'
+      +'<p class="ui-hint">请联系管理员或切换至有权限的账号。</p>';
+  }else if(kind==='anon'){
+    $('perm-content').innerHTML='<p class="perm-msg">该功能需要登录后才可使用</p>'
+      +'<p class="ui-hint">当前为未登录状态，请登录账号后再使用该功能。</p>';
+  }else{
+    $('perm-content').innerHTML='<p class="perm-msg">请先登录账号后使用</p>'
+      +'<p class="ui-hint">登录后可继续使用完整功能。</p>';
+  }
+  openMask($('perm-mask'));
+}
+function openLoginModal(){authTab='login';renderAuth();openMask($('auth-mask'))}
+
+function renderAuth(){
+  $('auth-title').textContent=authTab==='login'?'登录':'注册';
+  $('auth-content').innerHTML=
+    '<div class="ui-tabs">'
+    +'<button type="button" data-tab="login"'+(authTab==='login'?' class="active"':'')+'>登录</button>'
+    +'<button type="button" data-tab="reg"'+(authTab==='reg'?' class="active"':'')+'>注册</button></div>'
+    +(authTab==='login'
+      ? '<div class="fld"><span>账号（6 位数字账号 / 手机号 / 邮箱）</span><input id="au-id" autocomplete="username" placeholder="6 位数字账号 / 手机号 / 邮箱"></div>'
+        +'<div class="fld"><span>密码</span><input id="au-pwd" type="password" autocomplete="current-password" placeholder="请输入密码"></div>'
+        +'<label class="ui-hint"><input type="checkbox" id="au-remember" checked> 记住登录状态</label>'
+        +'<div class="ui-err" id="au-err"></div>'
+        +'<button type="button" class="btn" id="au-submit" style="width:100%;justify-content:center">登录</button>'
+        +'<p class="ui-hint" style="margin-top:12px">账号数据仅存本机浏览器，纯前端演示：无后端、不联网、不上传任何信息。</p>'
+      : '<div class="fld"><span>手机号或邮箱</span><input id="au-reg" autocomplete="username" placeholder="手机号或邮箱"></div>'
+        +'<div class="fld"><span>密码（至少 6 位）</span><input id="au-rpwd" type="password" autocomplete="new-password" placeholder="至少 6 位"></div>'
+        +'<div class="fld"><span>确认密码</span><input id="au-rpwd2" type="password" autocomplete="new-password" placeholder="再次输入密码"></div>'
+        +'<div class="ui-err" id="au-err"></div>'
+        +'<button type="button" class="btn" id="au-submit" style="width:100%;justify-content:center">注册</button>'
+        +'<p class="ui-hint" style="margin-top:12px">注册成功后系统自动生成 6 位纯数字账号（首位非 0），默认角色为游客；账号角色数据仅存本机浏览器，密码以散列形式保存，不明文展示。</p>'
+      );
+  $('auth-content').querySelectorAll('.ui-tabs button').forEach(function(b){
+    b.onclick=function(){authTab=b.dataset.tab;renderAuth()};
+  });
+  $('au-submit').onclick=authSubmit;
+}
+function authSubmit(){
+  const err=$('au-err');err.style.color='var(--red)';err.textContent='';
+  if(authTab==='login'){
+    const id=($('au-id').value||'').trim(),pwd=$('au-pwd').value||'';
+    if(!id){err.textContent='请输入账号（6 位数字账号 / 手机号 / 邮箱）。';return}
+    if(!isLoginId(id)){err.textContent='账号格式错误：请输入 6 位数字账号，或注册时填写的手机号 / 邮箱。';return}
+    if(!pwd){err.textContent='请输入密码。';return}
+    const a=findAcc(id);
+    if(!a){err.textContent='账号不存在，请先注册。';return}
+    if(a.pwd!==pwdHash(pwd)){err.textContent='密码错误。';return}
+    setSession(a,$('au-remember').checked);
+    closeMask($('auth-mask'));
+    showMsg('ok','已登录。');
+  }else{
+    const id=($('au-reg').value||'').trim(),pwd=$('au-rpwd').value||'',pwd2=$('au-rpwd2').value||'';
+    if(!id){err.textContent='请输入手机号或邮箱。';return}
+    if(!isPhone(id)&&!isEmail(id)){err.textContent='请填写有效的手机号或邮箱。';return}
+    if(findAcc(id)){err.textContent='该账号已注册，请直接登录。';return}
+    if(pwd.length<6){err.textContent='密码至少 6 位。';return}
+    if(pwd!==pwd2){err.textContent='两次密码不一致。';return}
+    const u=genUsername();
+    accs.push({username:u,phone:isPhone(id)?id:'',email:isEmail(id)?id:'',pwd:pwdHash(pwd),role:'guest',created:Date.now()});
+    saveAccs();
+    const a=accs[accs.length-1];
+    setSession(a,true);
+    err.style.color='var(--green)';
+    err.innerHTML='注册成功！您的 6 位数字账号是 <b>'+u+'</b><div class="acc-box">该账号也可用于登录，请妥善保存。<br><b>'+u+'</b></div>';
+    $('au-submit').disabled=true;
+  }
+}
+
+/* ---------- 按钮绑定 ---------- */
+$('hd-help').onclick=function(){openMask($('help-mask'))};
+$('hd-settings').onclick=function(){
+  openSet=Object.assign({},SET);renderSettings();openMask($('settings-mask'));
+};
+$('hd-user').onclick=function(){
+  if(currentUser()){
+    const m=$('hd-user-menu');
+    m.classList.toggle('open');
+    this.setAttribute('aria-expanded',m.classList.contains('open')?'true':'false');
+  }else{
+    openLoginModal();
+  }
+};
+$('hd-logout').onclick=function(){
+  try{localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY)}catch(e){}
+  switchView('known');switchSub('browse');
+  updateUserUI();showMsg('ok','已退出登录，已返回「已知成分 → 快速查询」。');
+};
+document.addEventListener('click',function(e){
+  const m=$('hd-user-menu');
+  if(m.classList.contains('open')&&!e.target.closest('.hd-user-wrap')){
+    m.classList.remove('open');$('hd-user').setAttribute('aria-expanded','false');
+  }
+});
+
+$('perm-login').onclick=function(){closeMask($('perm-mask'));openLoginModal()};
+$('perm-cancel').onclick=function(){closeMask($('perm-mask'))};
+
+/* ---------- 1.5.1：点击已上锁入口时不进入页面，只弹对应权限提示；管理员无锁定入口 ---------- */
+function anonPermKind(b){
+  if(b&&(b.id==='ai-fetch'||b.id==='blend-ai'))return 'ai';
+  const key=(b&&b.dataset&&(b.dataset.view||b.dataset.sub))||'';
+  if(key==='ident')return 'ident';
+  if(key==='atlas')return 'ref';
+  if(key==='about')return 'aivision';
+  if(key==='blend')return 'blend';
+  if(key==='fav')return 'fav';
+  return 'anon';
+}
+document.addEventListener('click',function(e){
+  if(currentRole()==='admin')return;
+  const t=e.target;
+  if(!t||!t.closest)return;
+  const b=t.closest('.tabs button[data-view], #known-subtabs .subtab[data-sub], #ai-fetch, #blend-ai');
+  if(!b||!b.classList.contains('perm-locked'))return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  openPerm(anonPermKind(b));
+},true);
+
+/* 额度只在真实使用点扣减：callLLM、openModal、open(g,btn)、STATE_REFS.openByKey、
+   confirmBlend、switchSub('fav')、switchView('ident')；栏目点击本身不扣。 */
+/* 页面一直开着跨过 00:00 时按新日期自动重置额度并刷新界面 */
+setInterval(function(){if(ensureFreeDay())updateUserUI()},60000);
+
+/* ---------- 初始化 ---------- */
+ensureFixedAccounts();
+$('help-fibers').textContent=KB.fibers.length;
+applySet();
+updateUserUI();
+})();
 </script>
 </body>
 </html>
